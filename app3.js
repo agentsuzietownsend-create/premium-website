@@ -6,8 +6,93 @@ function articlesPage(){return `<section class="page-hero"><div class="container
 function article(slug){const a=articles.find(x=>x[0]===slug);if(!a)return notFound();return `<section class="page-hero"><div class="container article-body"><a href="/articles" data-link class="text-link">← Back to Articles</a><div style="margin-top:35px"><span class="kicker">${a[1]}</span><h1>${a[2]}</h1><p class="intro">${a[3]}</p></div></div></section><article class="section"><div class="container article-body">${a[4].map(p=>`<p>${p}</p>`).join('')}<div class="callout"><h3>Need help applying this to your business?</h3><p>Tell me what you are building and I can help you think through the right digital experience.</p><a href="/contact" data-link class="button">Start a Conversation ${arrow}</a></div></div></article>`}
 function contact(){return `<section class="page-hero"><div class="container"><span class="kicker">CONTACT</span><h1>Let's talk about what you're <em>building.</em></h1><p class="intro">Tell me where you are now, what you want to improve and what a successful project would look like.</p></div></section><section class="section"><div class="container contact-layout"><div><h2>Start a <em>conversation.</em></h2><p class="intro">You can use the project form or contact me directly through the channels below.</p><div class="contact-links"><a target="_blank" href="https://wa.me/2348109238464">◉ WhatsApp — 08109238464</a><a target="_blank" href="https://www.linkedin.com/in/olawale-taofeek-118651433">in LinkedIn — Olawale Taofeek</a><a target="_blank" href="https://web.facebook.com/profile.php?id=61593415721636">f Facebook — Connect with me</a><a href="mailto:wearecrativebuildertao@gmail.com">✉ wearecrativebuildertao@gmail.com</a></div></div><form class="form" id="contactForm"><div class="form-grid"><label>Full Name<input name="name" required placeholder="Your name"></label><label>Email Address<input name="email" type="email" required placeholder="you@example.com"></label></div><div class="form-grid"><label>Phone Number<input name="phone" placeholder="Optional"></label><label>Service Needed<select name="service" required><option value="">Select a service</option>${services.map(s=>`<option>${s[1]}</option>`).join('')}<option>Something Else</option></select></label></div><label>Budget Range<select name="budget"><option>Not sure yet</option><option>Under $500</option><option>$500 – $1,500</option><option>$1,500 – $3,000</option><option>$3,000+</option></select></label><label>Tell me about your project<textarea name="message" rows="7" required placeholder="What are you building, what do you need help with, and what would a successful outcome look like?"></textarea></label><button class="button" type="submit">Send Project Enquiry ${arrow}</button></form></div></section>`}
 function notFound(){return `<section class="page-hero"><div class="container"><span class="kicker">404</span><h1>That page couldn't be <em>found.</em></h1><a href="/" data-link class="button">Return Home</a></div></section>`}
-function render(){const p=location.pathname.replace(/\/$/,'')||'/';let body;if(p==='/')body=home();else if(p==='/about')body=about();else if(p==='/services')body=servicesPage();else if(p==='/portfolio')body=portfolio();else if(p.startsWith('/portfolio/'))body=portfolio(p.split('/')[2]);else if(p==='/articles')body=articlesPage();else if(p.startsWith('/articles/'))body=article(p.split('/')[2]);else if(p==='/contact')body=contact();else body=notFound();document.getElementById('app').innerHTML=header()+`<main>${body}</main>`+footer();bind();reveal();if(p==='/')startRotator();document.title=(p==='/'?'Olawale Taofeek':(p.split('/').filter(Boolean).pop()||'Portfolio').replace(/-/g,' '))+' — Olawale Taofeek'}
-let rotTimer;function startRotator(){clearInterval(rotTimer);const phrases=['Stand Out and Grow','Build Trust Online','Turn Ideas Into Impact','Connect With Their Audience','Create Better Digital Experiences'];let i=0;rotTimer=setInterval(()=>{const el=document.getElementById('rotator');if(!el)return;el.textContent=phrases[++i%phrases.length];el.style.animation='none';void el.offsetWidth;el.style.animation='phrase .5s ease'},2400)}
-function bind(){document.querySelectorAll('[data-link]').forEach(a=>a.onclick=e=>{if(e.ctrlKey||e.metaKey)return;e.preventDefault();go(a.getAttribute('href'))});document.getElementById('theme').onclick=()=>{const next=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=next;localStorage.setItem('theme',next)};document.getElementById('menu').onclick=()=>document.getElementById('nav').classList.toggle('open');const form=document.getElementById('contactForm');if(form)form.onsubmit=e=>{e.preventDefault();const d=new FormData(form);const subject=encodeURIComponent(`Portfolio enquiry: ${d.get('service')}`);const body=encodeURIComponent(`Name: ${d.get('name')}\nEmail: ${d.get('email')}\nPhone: ${d.get('phone')}\nService: ${d.get('service')}\nBudget: ${d.get('budget')}\n\nProject details:\n${d.get('message')}`);location.href=`mailto:wearecrativebuildertao@gmail.com?subject=${subject}&body=${body}`}}
-function reveal(){const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.08});document.querySelectorAll('.reveal').forEach(x=>obs.observe(x))}
-window.onpopstate=render;document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark';render();
+function render() {
+  const p = location.pathname.replace(/\/$/, '') || '/';
+  let body;
+  if (p === '/') body = home();
+  else if (p === '/about') body = about();
+  else if (p === '/services') body = servicesPage();
+  else if (p === '/portfolio') body = portfolio();
+  else if (p.startsWith('/portfolio/')) body = portfolio(p.split('/')[2]);
+  else if (p === '/articles') body = articlesPage();
+  else if (p.startsWith('/articles/')) body = article(p.split('/')[2]);
+  else if (p === '/contact') body = contact();
+  else body = notFound();
+  document.getElementById('app').innerHTML = header() + `<main id="main-content" tabindex="-1">${body}</main>` + footer();
+  bind();
+  reveal();
+  const titles = {'/about':'About Olawale', '/services':'Services', '/portfolio':'Concept Portfolio', '/articles':'Articles & Insights', '/contact':'Discuss Your Project'};
+  const category = cats.find(c => p === '/portfolio/' + c[0]);
+  const post = articles.find(a => p === '/articles/' + a[0]);
+  const pageTitle = titles[p] || category?.[1] || post?.[2] || 'Page Not Found';
+  document.title = p === '/' ? 'TAO Business Growth — Websites, Design & Digital Marketing' : `${pageTitle} — TAO Business Growth`;
+  document.querySelectorAll('#nav a').forEach(a => {
+    if (a.pathname === p || (a.pathname !== '/' && p.startsWith(a.pathname + '/'))) a.setAttribute('aria-current', 'page');
+  });
+}
+function updateThemeControl() {
+  const dark = document.documentElement.dataset.theme === 'dark';
+  const button = document.getElementById('theme');
+  if (button) {
+    button.setAttribute('aria-pressed', String(dark));
+    button.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+  }
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0a192e' : '#faf8f3');
+}
+function bind() {
+  document.querySelectorAll('[data-link]').forEach(a => a.onclick = e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    go(a.getAttribute('href'));
+  });
+  const theme = document.getElementById('theme');
+  if (theme) theme.onclick = () => {
+    const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch (_) {}
+    updateThemeControl();
+  };
+  updateThemeControl();
+  const menu = document.getElementById('menu');
+  const nav = document.getElementById('nav');
+  function closeMenu() {
+    nav?.classList.remove('open');
+    menu?.setAttribute('aria-expanded', 'false');
+    menu?.setAttribute('aria-label', 'Open navigation');
+  }
+  if (menu && nav) menu.onclick = () => {
+    const open = nav.classList.toggle('open');
+    menu.setAttribute('aria-expanded', String(open));
+    menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+  };
+  document.onkeydown = e => {
+    if (e.key === 'Escape' && nav?.classList.contains('open')) { closeMenu(); menu?.focus(); }
+  };
+  document.onclick = e => {
+    if (nav?.classList.contains('open') && !nav.contains(e.target) && !menu.contains(e.target)) closeMenu();
+  };
+  const form = document.getElementById('contactForm');
+  if (form) form.onsubmit = e => {
+    e.preventDefault();
+    const d = new FormData(form);
+    const subject = encodeURIComponent(`Portfolio enquiry: ${d.get('service')}`);
+    const body = encodeURIComponent(`Name: ${d.get('name')}\nEmail: ${d.get('email')}\nPhone: ${d.get('phone')}\nService: ${d.get('service')}\nBudget: ${d.get('budget')}\n\nProject details:\n${d.get('message')}`);
+    location.href = `mailto:wearecrativebuildertao@gmail.com?subject=${subject}&body=${body}`;
+  };
+}
+let revealObserver;
+function reveal() {
+  revealObserver?.disconnect();
+  const elements = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    elements.forEach(el => el.classList.add('show'));
+    return;
+  }
+  revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (entry.isIntersecting) { entry.target.classList.add('show'); revealObserver.unobserve(entry.target); }
+  }), {threshold:.08});
+  elements.forEach(el => revealObserver.observe(el));
+}
+window.onpopstate = render;
+if (!['light','dark'].includes(document.documentElement.dataset.theme)) document.documentElement.dataset.theme = 'light';
+render();

@@ -1,0 +1,234 @@
+/* TAO homepage: photography, a focused message and an obvious next step. */
+.tao-hero {
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: 760px;
+  padding: calc(var(--header, 88px) + 64px) 0 86px;
+  overflow: hidden;
+  background: #101d35;
+  color: #fff;
+}
+.tao-hero-media,
+.tao-hero-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.tao-hero-media { z-index: -3; }
+.tao-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+.tao-hero-shade {
+  z-index: -2;
+  background: linear-gradient(90deg, rgba(10, 25, 46, .97) 0%, rgba(10, 25, 46, .92) 23%, rgba(10, 25, 46, .77) 43%, rgba(10, 25, 46, .20) 68%, rgba(10, 25, 46, .04) 100%);
+}
+.tao-hero-inner { position: relative; }
+.tao-hero-copy { max-width: 660px; }
+.tao-hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  color: #e8cc94;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: .16em;
+}
+.tao-hero-eyebrow > span {
+  flex: 0 0 28px;
+  height: 1px;
+  background: #c8a66b;
+}
+.tao-hero h1 {
+  max-width: 660px;
+  margin: 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(3.6rem, 5.15vw, 4.75rem);
+  line-height: 1.09;
+  letter-spacing: -.045em;
+  font-weight: 600;
+  color: #fffdf8;
+  text-wrap: balance;
+}
+.tao-hero h1 em {
+  color: #e6c68b;
+  font-weight: 600;
+}
+.tao-hero .tao-hero-intro {
+  max-width: 515px;
+  margin: 25px 0 0;
+  font-size: 16px;
+  line-height: 1.85;
+  color: #e1e8f2;
+}
+.tao-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 32px;
+}
+.tao-hero-actions .button {
+  min-height: 52px;
+  padding: 15px 23px;
+  border-radius: 5px;
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: .01em;
+  font-weight: 600;
+}
+.tao-hero-actions .button span {
+  font-size: 20px;
+  line-height: 1;
+  margin-left: 12px;
+}
+.tao-hero-primary {
+  color: #fff;
+  background: #2459e0;
+  border-color: #2459e0;
+}
+.tao-hero-primary:hover {
+  color: #fff;
+  background: #184bc9;
+  border-color: #184bc9;
+  box-shadow: 0 10px 30px rgba(4, 15, 41, .2);
+}
+.tao-hero-secondary {
+  color: #fff;
+  background: rgba(14, 32, 55, .34);
+  border-color: rgba(255, 255, 255, .56);
+}
+.tao-hero-secondary:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, .10);
+  border-color: #fff;
+  box-shadow: none;
+}
+.tao-hero-actions .button:focus-visible,
+.tao-hero-scroll:focus-visible {
+  outline: 3px solid #f1d69e;
+  outline-offset: 5px;
+}
+.tao-hero .tao-hero-signature {
+  margin: 24px 0 0;
+  color: #c4d0df;
+  font-size: 11px;
+  line-height: 1.7;
+  letter-spacing: .025em;
+}
+.tao-hero-signature span { padding: 0 10px; color: #e6c68b; }
+.tao-hero-scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 10px 16px;
+  border: 1px solid rgba(255, 255, 255, .38);
+  border-radius: 3px;
+  background: rgba(10, 25, 46, .65);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .05em;
+}
+.tao-hero-scroll span { font-size: 20px; line-height: 1; }
+.tao-value-strip {
+  background: #faf8f3;
+  color: #101d35;
+  border-bottom: 1px solid #e4e4df;
+  scroll-margin-top: calc(var(--header, 88px) + 10px);
+}
+.tao-value-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  padding-top: 33px;
+  padding-bottom: 33px;
+}
+.tao-value-item {
+  display: flex;
+  gap: 16px;
+  padding: 0 32px;
+  border-left: 1px solid #deded9;
+}
+.tao-value-item:first-child { padding-left: 0; border-left: 0; }
+.tao-value-item:last-child { padding-right: 0; }
+.tao-value-number {
+  padding-top: 3px;
+  color: #856a3e;
+  font-size: 10px;
+  letter-spacing: .06em;
+}
+.tao-value-item h2 {
+  margin: 0 0 8px;
+  color: #101d35;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -.015em;
+}
+.tao-value-item p {
+  margin: 0;
+  max-width: 285px;
+  color: #556174;
+  font-size: 12px;
+  line-height: 1.7;
+}
+@media (min-width: 1600px) {
+  .tao-hero { min-height: 800px; }
+}
+@media (max-width: 1050px) {
+  .tao-hero { min-height: 720px; padding-bottom: 70px; }
+  .tao-hero-copy { max-width: 590px; }
+  .tao-hero h1 { max-width: 590px; font-size: 64px; }
+  .tao-hero-shade { background: linear-gradient(90deg, rgba(10,25,46,.96), rgba(10,25,46,.82) 42%, rgba(10,25,46,.22)); }
+  .tao-hero-scroll { display: none; }
+  .tao-value-item { gap: 12px; padding-inline: 20px; }
+}
+@media (max-width: 680px) {
+  .tao-hero {
+    align-items: flex-end;
+    min-height: 760px;
+    padding: calc(var(--header, 78px) + 145px) 0 40px;
+  }
+  .tao-hero-media img { object-position: center center; }
+  .tao-hero-shade {
+    background: linear-gradient(180deg, rgba(10,25,46,.14) 0%, rgba(10,25,46,.30) 14%, rgba(10,25,46,.86) 35%, rgba(10,25,46,.97) 70%);
+  }
+  .tao-hero-copy { max-width: 100%; }
+  .tao-hero-eyebrow { gap: 8px; margin-bottom: 18px; font-size: 8px; letter-spacing: .12em; }
+  .tao-hero-eyebrow > span { flex-basis: 18px; }
+  .tao-hero h1 {
+    max-width: 580px;
+    font-size: clamp(39px, 9.6vw, 60px);
+    line-height: 1.12;
+    letter-spacing: -.04em;
+  }
+  .tao-hero .tao-hero-intro { max-width: 480px; margin-top: 20px; font-size: 14px; line-height: 1.8; }
+  .tao-hero-actions { margin-top: 27px; gap: 11px; }
+  .tao-hero-actions .button { min-height: 50px; padding: 14px 16px; font-size: 12px; }
+  .tao-hero-actions .button span { margin-left: 4px; font-size: 17px; }
+  .tao-hero .tao-hero-signature { margin-top: 22px; font-size: 10px; }
+  .tao-value-grid { grid-template-columns: 1fr; padding-block: 8px; }
+  .tao-value-item { padding: 22px 0; border-left: 0; border-top: 1px solid #deded9; gap: 17px; }
+  .tao-value-item:first-child { border-top: 0; }
+  .tao-value-item h2 { font-size: 15px; margin-bottom: 5px; }
+  .tao-value-item p { max-width: 100%; font-size: 12px; }
+}
+@media (max-width: 360px) {
+  .tao-hero-eyebrow { font-size: 7px; letter-spacing: .08em; }
+  .tao-hero-actions { align-items: stretch; }
+  .tao-hero-actions .button { width: 100%; justify-content: space-between; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tao-hero *, .tao-value-strip * { animation: none !important; transition: none !important; }
+  .tao-hero-actions .button:hover { transform: none; }
+}

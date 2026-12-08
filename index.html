@@ -1,1 +1,40 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Olawale Taofeek — digital marketer, designer and technology specialist helping brands build premium online experiences."><title>Olawale Taofeek — Digital Marketing, Design & Technology</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles1.css"><link rel="stylesheet" href="/styles2.css"><link rel="stylesheet" href="/styles3.css"></head><body><div id="app"></div><script src="/app1.js"></script><script src="/app2.js"></script><script src="/app3.js"></script></body></html>
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="TAO Business Growth by Olawale Taofeek. Thoughtful websites, visual design and digital marketing to help your business communicate its value and make the next step clear.">
+    <meta name="theme-color" content="#faf8f3">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="TAO Business Growth — Websites, Design & Digital Marketing">
+    <meta property="og:description" content="Give your business an online presence worth choosing. Websites, design and digital marketing by Olawale Taofeek.">
+    <title>TAO Business Growth — Websites, Design & Digital Marketing</title>
+    <script>
+      try {
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark' || savedTheme === 'light') document.documentElement.dataset.theme = savedTheme;
+      } catch (_) {}
+      if (location.pathname === '/') {
+        const heroPreload = document.createElement('link');
+        heroPreload.rel = 'preload';
+        heroPreload.as = 'image';
+        heroPreload.href = matchMedia('(max-width: 680px)').matches ? '/assets/tao-hero-workspace-mobile.webp' : '/assets/tao-hero-workspace.webp';
+        heroPreload.fetchPriority = 'high';
+        document.head.appendChild(heroPreload);
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles1.css">
+    <link rel="stylesheet" href="/styles2.css">
+    <link rel="stylesheet" href="/styles3.css">
+    <script src="/app1.js" defer></script>
+    <script src="/app2.js" defer></script>
+    <script src="/app3.js" defer></script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript><main class="container section"><h1>TAO Business Growth</h1><p>Websites, design and digital marketing by Olawale Taofeek.</p><p>Please enable JavaScript to explore the site, or <a href="mailto:wearecrativebuildertao@gmail.com">email me about your project</a>.</p></main></noscript>
+  </body>
+</html>

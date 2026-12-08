@@ -1,0 +1,66 @@
+/* Shared TAO identity. The uploaded logo artwork is unchanged. */
+:root { --header: 90px; }
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #faf8f3;
+  --surface: #ffffff;
+  --surface2: #f0f2f7;
+  --text: #10233e;
+  --muted: #586376;
+  --line: rgba(16, 35, 62, .14);
+  --gold: #2054bf;
+  --gold2: #3168dc;
+}
+html[data-theme="dark"] { color-scheme: dark; --bg: #0d1b2e; --surface: #12243b; --surface2: #192f4a; }
+body { transition: background-color .2s, color .2s; }
+.header { background: rgba(10, 25, 46, .96); border-bottom: 1px solid var(--line); }
+html[data-theme="light"] .header { background: rgba(250, 248, 243, .97); }
+.header-inner { gap: 24px; }
+.brand.tao-brand { display: block; flex: 0 0 auto; width: 220px; height: 82px; max-width: none; overflow: hidden; background: #faf8f3; border-radius: 5px; }
+.tao-brand-image { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.nav { gap: 23px; font-weight: 500; }
+.nav a[aria-current="page"] { color: var(--gold); text-decoration: underline; text-decoration-color: #c9a96d; text-underline-offset: 8px; text-decoration-thickness: 2px; }
+.header-actions { gap: 12px; }
+.header-actions > .button { padding: 12px 19px; font-size: 12px; }
+.button:not(.ghost):not(.tao-hero-primary):not(.tao-hero-secondary) { background: #2054bf; color: #fff; border-color: #2054bf; border-radius: 5px; }
+.button:not(.ghost):not(.tao-hero-primary):not(.tao-hero-secondary):hover { background: #173e94; border-color: #173e94; box-shadow: 0 7px 24px rgba(24, 63, 148, .16); }
+.button.ghost { border-radius: 5px; }
+.icon-btn, .menu-btn { border-radius: 5px; }
+.footer { background: #0a192e; }
+.footer .tao-brand { margin-bottom: 24px; }
+.footer h4 { color: #e1c58d; }
+.footer a:hover { color: #fff; }
+.footer p, .footer a, .footer span { color: #bdc7d5; }
+.footer-col a { overflow-wrap: anywhere; }
+.footer .brand { color: inherit; }
+.skip-link { position: fixed; top: 8px; left: 16px; z-index: 100; padding: 12px 18px; background: #fff; color: #10233e; border: 2px solid #2054bf; border-radius: 5px; transform: translateY(-150%); }
+.skip-link:focus { transform: translateY(0); }
+:where(a, button, input, select, textarea):focus-visible { outline: 3px solid #3267d3; outline-offset: 5px; }
+main:focus { outline: none; }
+.contact-links a { overflow-wrap: anywhere; }
+html { scroll-padding-top: calc(var(--header) + 20px); }
+@media (max-width: 1100px) and (min-width: 1001px) {
+  .nav { gap: 17px; }
+  .header-inner { gap: 16px; }
+  .header-actions { gap: 8px; }
+  .brand.tao-brand { width: 202px; height: 76px; }
+}
+@media (max-width: 1000px) {
+  .nav { max-height: calc(100dvh - var(--header) - 22px); overflow-y: auto; gap: 3px; border-radius: 8px; box-shadow: var(--shadow); }
+  .nav a { padding: 12px 8px; }
+}
+@media (max-width: 680px) {
+  :root { --header: 80px; }
+  .header-inner { gap: 12px; }
+  .header .brand.tao-brand { width: 176px; height: 66px; max-width: none; }
+  .header-actions { gap: 8px; }
+  .tao-hero-media img { object-position: 80% center; }
+  .tao-hero h1 { font-size: clamp(39px, 9.6vw, 60px); }
+  .split { gap: 42px; }
+  .footer-grid { gap: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
