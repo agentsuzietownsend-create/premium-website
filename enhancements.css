@@ -1,0 +1,56 @@
+/* Site-wide refinements and the homepage's new visual sections. */
+:root { --header:76px; }
+.header .brand.tao-brand { width:156px; height:58px; max-width:none; }
+.tao-brand-image { object-position:center 46%; }
+.footer .brand.tao-brand { width:200px; height:76px; }
+.header-inner { gap:25px; }
+.section { padding:85px 0; }
+.section-head h2 { font-size:clamp(32px,3.7vw,49px); }
+.article-back { margin:0 0 38px; }
+.tao-ecosystem-section { position:relative; isolation:isolate; overflow:hidden; padding:94px 0; background:#10233e; color:#fff; }
+.tao-ecosystem-image { position:absolute; z-index:-3; inset:0; width:100%; height:100%; object-fit:cover; }
+.tao-ecosystem-section::before { content:''; position:absolute; z-index:-2; inset:0; background:linear-gradient(90deg,rgba(5,21,42,.96),rgba(5,21,42,.79) 45%,rgba(5,21,42,.39)); }
+.tao-ecosystem-inner { display:grid; grid-template-columns:1.05fr .95fr; gap:80px; align-items:center; }
+.tao-ecosystem-copy .kicker { color:#e8c98d; font-size:10px; }
+.tao-ecosystem-copy h2 { color:#fff; font-size:clamp(35px,3.7vw,49px); line-height:1.14; }
+.tao-ecosystem-copy h2 em { color:#e8c98d; }
+.tao-ecosystem-copy p { color:#d3deed; font-size:14px; line-height:1.9; max-width:510px; margin-bottom:28px; }
+.tao-ecosystem-map { background:rgba(10,29,52,.7); border:1px solid rgba(255,255,255,.25); border-radius:14px; padding:32px; backdrop-filter:blur(5px); text-align:center; }
+.tao-ecosystem-core { margin:0 auto 25px; display:flex; flex-direction:column; align-items:center; justify-content:center; width:126px; height:126px; border:1px solid #cbb07d; border-radius:50%; color:#fff; font-weight:600; font-size:31px; background:rgba(17,48,83,.85); box-shadow:0 0 0 12px rgba(225,197,145,.05); }
+.tao-ecosystem-core > span { margin-top:6px; font-size:8px; font-weight:500; letter-spacing:.08em; color:#e8c98d; }
+.tao-ecosystem-chips { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.tao-ecosystem-chips > span { border:1px solid rgba(216,229,246,.28); background:rgba(18,48,84,.6); padding:12px 8px; color:#e7edf7; font-size:12px; border-radius:5px; }
+.tao-ecosystem-map > p { font-size:11px; line-height:1.8; color:#c6d2e2; margin:22px 0 0; }
+.tao-quote-section { padding:80px 0; background:var(--surface2); }
+.tao-quote-layout { display:grid; grid-template-columns:1fr 1fr; gap:65px; align-items:center; }
+.tao-quote-image { border-radius:12px; overflow:hidden; }
+.tao-quote-image img { width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; }
+.tao-quote-copy .kicker { font-size:9px; margin-bottom:20px; }
+.tao-quote-copy blockquote { margin:0; }
+.tao-quote-copy blockquote h4 { margin:0 0 20px; color:var(--text); font-family:'Playfair Display',Georgia,serif; font-size:24px; font-weight:600; line-height:1.55; letter-spacing:-.01em; }
+.tao-quote-copy > p { color:var(--muted); font-size:13px; line-height:1.85; max-width:440px; }
+.tao-quote-author { display:block; font-size:12px; font-weight:600; color:var(--text); margin-top:25px; }
+.tao-quote-author > span { display:block; color:var(--muted); font-size:10px; font-weight:400; margin-top:3px; }
+.tao-quote-copy .text-link { font-size:12px; margin-top:22px; }
+@media(max-width:1000px) {
+ .tao-ecosystem-inner { gap:32px; }
+ .tao-ecosystem-map { padding:25px; }
+ .tao-quote-layout { gap:35px; }
+}
+@media(max-width:760px) {
+ .tao-ecosystem-inner,.tao-quote-layout { grid-template-columns:1fr; gap:35px; }
+ .tao-ecosystem-map { max-width:520px; width:100%; }
+ .tao-ecosystem-image { object-position:65% center; }
+ .tao-ecosystem-section { padding:64px 0; }
+ .tao-quote-section { padding:60px 0; }
+ .tao-quote-image { max-width:600px; }
+ .tao-quote-copy blockquote h4 { font-size:24px; }
+}
+@media(max-width:680px) {
+ :root { --header:70px; }
+ .header .brand.tao-brand { width:140px; height:52px; }
+ .header-inner { gap:12px; }
+ .header-actions { gap:7px; }
+ .section { padding:64px 0; }
+ .tao-ecosystem-copy h2 { font-size:35px; }
+}

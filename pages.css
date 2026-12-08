@@ -1,0 +1,180 @@
+/* Shared compact banners and redesigned About, Services and Contact pages. */
+.tao-inner-banner { position:relative; isolation:isolate; overflow:hidden; min-height:calc(var(--header) + 300px); padding:calc(var(--header) + 47px) 0 47px; display:flex; align-items:center; background:#0d2039; color:#fff; }
+.tao-inner-banner-image { position:absolute; z-index:-3; inset:var(--header) 0 0; width:100%; height:calc(100% - var(--header)); object-fit:cover; object-position:center 45%; }
+.tao-inner-banner-shade { position:absolute; z-index:-2; inset:0; background:linear-gradient(90deg,rgba(8,25,46,.96),rgba(8,25,46,.86) 43%,rgba(8,25,46,.36) 78%,rgba(8,25,46,.27)); }
+.tao-inner-banner-copy { position:relative; }
+.tao-inner-eyebrow { display:block; margin-bottom:16px; color:#e5c991; font-size:10px; font-weight:700; letter-spacing:.19em; line-height:1.5; }
+.tao-inner-banner h1 { max-width:780px; margin:0 0 18px; font-size:clamp(33px,3.5vw,49px); line-height:1.12; letter-spacing:-.035em; color:#fffdf8; text-wrap:balance; }
+.tao-inner-banner h1 em { color:#e5c991; }
+.tao-inner-banner p { max-width:630px; margin:0; color:#e0e6ee; font-size:15px; line-height:1.75; }
+.tao-page-section { padding:88px 0; }
+.tao-soft-section { background:var(--surface); border-block:1px solid var(--line); }
+.tao-page-copy h2,.tao-section-intro h2,.tao-about-principles h2,.tao-contact-intro h2,.tao-faq-layout h2 { font-size:clamp(30px,3.3vw,43px); line-height:1.16; letter-spacing:-.035em; }
+.tao-page-copy p { color:var(--muted); font-size:15px; line-height:1.85; margin:0 0 19px; }
+.tao-page-copy .button { margin-top:13px; }
+.tao-about-intro { display:grid; grid-template-columns:.9fr 1.1fr; gap:76px; align-items:center; }
+.tao-about-photo { margin:0; width:100%; max-width:490px; overflow:hidden; border-radius:16px; border:1px solid var(--line); box-shadow:var(--shadow); background:var(--surface); }
+.tao-about-photo img { display:block; width:100%; height:auto; aspect-ratio:1; object-fit:cover; }
+.tao-photo-caption { display:flex; flex-direction:column; gap:3px; padding:20px 24px; }
+.tao-photo-caption strong { font-size:16px; color:var(--text); }
+.tao-photo-caption span { font-size:11px; letter-spacing:.04em; color:var(--muted); }
+.tao-section-intro { max-width:630px; margin-bottom:42px; }
+.tao-section-intro p { max-width:530px; color:var(--muted); font-size:15px; }
+.tao-process-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px; }
+.tao-process-card { padding:26px 0 0; border-top:1px solid var(--line); }
+.tao-process-card > span { display:block; color:var(--gold); font-size:12px; font-weight:700; margin-bottom:28px; }
+.tao-process-card h3 { font-size:17px; line-height:1.4; margin-bottom:12px; letter-spacing:-.02em; }
+.tao-process-card p { margin:0; font-size:13px; line-height:1.85; color:var(--muted); }
+.tao-about-principles { display:grid; grid-template-columns:1fr 1.12fr; gap:90px; }
+.tao-principles-list article { border-bottom:1px solid var(--line); padding:0 0 22px; margin:0 0 25px; }
+.tao-principles-list article:last-child { margin-bottom:0; }
+.tao-principles-list h3 { font-size:18px; margin:0 0 10px; line-height:1.4; }
+.tao-principles-list p { color:var(--muted); font-size:14px; margin:0; line-height:1.8; }
+.tao-page-cta { padding:58px 0; background:var(--surface2); border-top:1px solid var(--line); }
+.tao-page-cta > .container { display:flex; align-items:center; justify-content:space-between; gap:35px; }
+.tao-page-cta h2 { font-size:clamp(28px,3.2vw,39px); line-height:1.2; margin:0; }
+.tao-page-cta .button { flex-shrink:0; }
+.tao-page-cta .kicker { margin-bottom:14px; }
+/* Services alternate at full section width, with no shared enclosing card. */
+.tao-service-jump { padding:20px 0; border-bottom:1px solid var(--line); background:var(--surface); }
+.tao-service-jump .container { display:flex; justify-content:center; gap:8px; flex-wrap:wrap; }
+.tao-service-jump a { padding:9px 13px; border:1px solid var(--line); border-radius:4px; font-size:11px; font-weight:500; color:var(--muted); transition:color .2s,border-color .2s; }
+.tao-service-jump a:hover { color:var(--gold); border-color:var(--gold); }
+.tao-service-section { padding:85px 0; scroll-margin-top:calc(var(--header) + 20px); }
+.tao-service-section:nth-child(even) { background:var(--surface); border-block:1px solid var(--line); }
+.tao-service-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:76px; align-items:center; }
+.tao-service-reverse .tao-service-media { order:-1; }
+.tao-service-copy { min-width:0; }
+.tao-service-index { display:flex; align-items:center; gap:15px; font-size:10px; letter-spacing:.1em; color:var(--gold); margin-bottom:28px; }
+.tao-service-index span { color:var(--muted); text-transform:uppercase; font-size:10px; letter-spacing:.12em; }
+.tao-service-copy .kicker { margin-bottom:16px; font-size:9px; }
+.tao-service-copy h2 { font-size:clamp(28px,3.05vw,41px); line-height:1.14; margin:0 0 22px; }
+.tao-service-copy > p { color:var(--muted); font-size:14px; line-height:1.9; }
+.tao-deliverables { display:grid; gap:12px; list-style:none; margin:24px 0; padding:0; }
+.tao-deliverables li { position:relative; padding-left:23px; font-size:13px; line-height:1.7; }
+.tao-deliverables li::before { content:''; position:absolute; left:0; top:.63em; width:6px; height:6px; border:1px solid var(--gold); background:var(--gold); border-radius:50%; }
+.tao-service-tags { display:flex; flex-wrap:wrap; gap:6px; margin:24px 0 22px; }
+.tao-service-tags span { color:var(--muted); border:1px solid var(--line); border-radius:4px; padding:5px 8px; font-size:10px; }
+.tao-service-copy p.tao-service-fit { padding-left:14px; border-left:2px solid #c6a366; font-size:12px; line-height:1.8; }
+.tao-service-actions { display:flex; gap:20px; flex-wrap:wrap; align-items:center; margin-top:26px; }
+.tao-service-actions .button { padding:13px 17px; font-size:12px; }
+.tao-service-actions .text-link { margin:0; font-size:12px; }
+.tao-service-media { min-width:0; position:relative; }
+.tao-service-media > img { width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; border-radius:14px; border:1px solid var(--line); box-shadow:var(--shadow); }
+.tao-service-media-label { position:absolute; bottom:21px; left:21px; padding:9px 12px; background:rgba(8,25,46,.86); color:#fff; border:1px solid rgba(255,255,255,.28); border-radius:4px; backdrop-filter:blur(8px); font-size:10px; letter-spacing:.055em; }
+.tao-workflow-visual { margin:0; padding:30px; background:#0e2542; border-radius:14px; box-shadow:var(--shadow); color:#fff; }
+.tao-workflow-top { display:flex; justify-content:space-between; align-items:center; gap:15px; }
+.tao-visual-label { color:#c8d9f0; font-size:9px; font-weight:600; letter-spacing:.14em; }
+.tao-workflow-dot { width:7px; height:7px; border-radius:50%; background:#dfc289; }
+.tao-workflow-visual h3 { font-size:21px; line-height:1.35; font-weight:500; letter-spacing:-.02em; margin:23px 0 26px; }
+.tao-workflow-steps { display:grid; gap:14px; padding:0; list-style:none; margin:0; }
+.tao-workflow-steps li { display:flex; align-items:center; gap:15px; position:relative; border:1px solid rgba(255,255,255,.17); border-radius:6px; padding:14px; background:rgba(255,255,255,.045); }
+.tao-workflow-steps li:not(:last-child)::after { content:''; height:15px; width:1px; background:#c4a46d; position:absolute; left:30px; top:100%; }
+.tao-workflow-step-no { display:grid; place-items:center; width:31px; height:31px; flex:0 0 31px; border-radius:50%; background:#214572; font-size:10px; color:#e5cfaa; }
+.tao-workflow-steps strong { display:block; font-size:12px; line-height:1.5; font-weight:600; }
+.tao-workflow-steps small { display:block; font-size:10px; line-height:1.6; margin-top:2px; color:#becee1; }
+.tao-workflow-visual figcaption { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:24px; border-top:1px solid rgba(255,255,255,.16); padding-top:20px; color:#c5d2e4; font-size:10px; line-height:1.7; }
+.tao-workflow-visual figcaption strong { display:block; font-size:11px; color:#e5c78f; margin-bottom:3px; }
+/* Contact, clear channel choices and accessible native FAQ disclosures. */
+.tao-contact-layout { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); align-items:start; gap:70px; }
+.tao-contact-intro > p { color:var(--muted); font-size:14px; line-height:1.9; }
+.tao-direct-contact { display:grid; gap:13px; margin:29px 0 33px; }
+.tao-contact-card { display:flex; align-items:center; gap:14px; padding:19px 17px; background:var(--surface); border:1px solid var(--line); border-radius:9px; min-width:0; transition:border-color .2s; }
+.tao-contact-card:hover { border-color:var(--gold); }
+.tao-contact-symbol { width:37px; height:37px; display:grid; place-items:center; background:var(--surface2); color:var(--gold); border-radius:7px; flex:0 0 37px; font-size:17px; font-weight:500; }
+.tao-contact-card > span:nth-child(2) { min-width:0; }
+.tao-contact-card strong { display:block; color:var(--text); font-size:13px; }
+.tao-contact-card small { display:block; color:var(--muted); font-size:12px; overflow-wrap:anywhere; margin-top:3px; }
+.tao-contact-arrow { margin-left:auto; color:var(--gold); font-size:18px; }
+.tao-enquiry-guide { padding-top:25px; border-top:1px solid var(--line); }
+.tao-enquiry-guide h3 { font-size:15px; margin:0 0 14px; }
+.tao-enquiry-guide ul { margin:0; padding-left:18px; color:var(--muted); font-size:12px; line-height:1.9; }
+.form.tao-enquiry-form { border-radius:12px; padding:32px; box-shadow:0 16px 45px rgba(14,35,61,.07); }
+.tao-form-eyebrow { display:block; color:var(--gold); font-size:10px; letter-spacing:.15em; font-weight:600; margin-bottom:13px; }
+.tao-enquiry-form h3 { margin:0 0 28px; font-family:'Playfair Display',Georgia,serif; font-size:28px; line-height:1.2; }
+.form.tao-enquiry-form label { position:relative; font-size:12px; color:var(--text); }
+.form.tao-enquiry-form input,.form.tao-enquiry-form select,.form.tao-enquiry-form textarea { border-radius:5px; font-size:13px; color:var(--text); min-width:0; }
+.form.tao-enquiry-form select { width:100%; }
+.form.tao-enquiry-form textarea { resize:vertical; }
+.tao-optional { font-size:9px; color:var(--muted); position:absolute; right:0; top:2px; }
+.tao-enquiry-form > .button { width:100%; margin-top:4px; font-size:13px; }
+.tao-enquiry-form .tao-form-note { color:var(--muted); font-size:11px; line-height:1.8; margin:15px 0 0; }
+.tao-faq-layout { display:grid; grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr); gap:80px; }
+.tao-faq-intro { color:var(--muted); font-size:14px; max-width:320px; line-height:1.85; }
+.tao-faq-list { border-top:1px solid var(--line); }
+.tao-faq-list details { border-bottom:1px solid var(--line); }
+.tao-faq-list summary { list-style:none; cursor:pointer; font-size:14px; font-weight:500; padding:20px 32px 20px 0; position:relative; line-height:1.7; }
+.tao-faq-list summary::-webkit-details-marker { display:none; }
+.tao-faq-list summary::after { content:'+'; position:absolute; right:4px; top:20px; color:var(--gold); font-size:21px; line-height:1; font-weight:400; }
+.tao-faq-list details[open] summary::after { content:'−'; }
+.tao-faq-list p { margin:0; padding:0 30px 24px 0; color:var(--muted); font-size:13px; line-height:1.9; }
+.tao-faq-list summary:focus-visible { outline:3px solid #3267d3; outline-offset:4px; }
+@media (max-width:1000px) {
+  .tao-about-intro,.tao-service-layout { gap:40px; }
+  .tao-contact-layout,.tao-faq-layout { gap:38px; }
+  .tao-about-principles { gap:45px; }
+  .tao-service-actions { gap:17px; }
+  .tao-process-grid { gap:20px; }
+  .tao-workflow-visual { padding:24px; }
+  .tao-service-copy h2 { font-size:32px; }
+  .form.tao-enquiry-form { padding:24px; }
+}
+@media (max-width:800px) {
+  .tao-about-intro { grid-template-columns:1fr; gap:38px; }
+  .tao-about-photo { max-width:440px; margin-inline:auto; }
+  .tao-page-copy { max-width:650px; margin-inline:auto; }
+  .tao-process-grid { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:34px; }
+  .tao-about-principles,.tao-contact-layout,.tao-faq-layout { grid-template-columns:1fr; gap:35px; }
+  .tao-faq-intro { max-width:550px; }
+  .tao-service-layout { grid-template-columns:1fr; gap:34px; }
+  .tao-service-media { order:-1; width:100%; max-width:660px; margin-inline:auto; }
+  .tao-service-copy { max-width:660px; }
+  .tao-service-section { padding:60px 0; }
+  .tao-service-index { margin-bottom:22px; }
+  .tao-service-copy h2 { font-size:36px; max-width:580px; }
+  .tao-service-jump .container { justify-content:flex-start; }
+  .tao-page-cta > .container { align-items:flex-start; flex-direction:column; gap:27px; }
+}
+@media (max-width:550px) {
+  .tao-inner-banner { min-height:calc(var(--header) + 285px); padding:calc(var(--header) + 35px) 0 35px; }
+  .tao-inner-banner h1 { font-size:33px; line-height:1.15; max-width:100%; }
+  .tao-inner-banner p { font-size:13px; line-height:1.8; max-width:100%; }
+  .tao-inner-eyebrow { font-size:8px; margin-bottom:15px; }
+  .tao-inner-banner-image { object-position:68% center; }
+  .tao-inner-banner-shade { background:linear-gradient(90deg,rgba(8,25,46,.94),rgba(8,25,46,.72)); }
+  .tao-page-section { padding:58px 0; }
+  .tao-page-copy h2,.tao-section-intro h2,.tao-about-principles h2,.tao-contact-intro h2,.tao-faq-layout h2 { font-size:31px; }
+  .tao-page-copy p { font-size:14px; }
+  .tao-process-grid { gap:26px 18px; }
+  .tao-process-card h3 { font-size:15px; }
+  .tao-process-card p { font-size:12px; }
+  .tao-process-card > span { margin-bottom:20px; }
+  .tao-about-photo { max-width:380px; }
+  .tao-photo-caption { padding:16px 19px; }
+  .tao-photo-caption span { font-size:10px; }
+  .tao-service-jump { padding:16px 0; }
+  .tao-service-jump a { font-size:10px; padding:8px 10px; }
+  .tao-service-copy h2 { font-size:31px; }
+  .tao-service-actions { align-items:flex-start; flex-direction:column; }
+  .tao-service-media-label { bottom:14px; left:14px; font-size:9px; }
+  .tao-service-copy .kicker { font-size:8px; letter-spacing:.12em; }
+  .tao-service-copy > p { font-size:13px; }
+  .tao-deliverables li { font-size:12px; }
+  .tao-workflow-visual { padding:22px 17px; }
+  .tao-workflow-visual h3 { font-size:20px; }
+  .tao-workflow-steps li { gap:11px; padding:12px; }
+  .tao-workflow-steps strong { font-size:11px; }
+  .tao-workflow-steps small { font-size:9px; }
+  .tao-workflow-steps li:not(:last-child)::after { left:27px; }
+  .tao-workflow-visual figcaption { gap:13px; font-size:9px; }
+  .form.tao-enquiry-form { padding:23px 18px; }
+  .form.tao-enquiry-form .form-grid { grid-template-columns:1fr; gap:0; }
+  .tao-contact-card { padding:16px 12px; gap:10px; }
+  .tao-contact-card small { font-size:11px; }
+  .tao-contact-symbol { width:31px; height:31px; flex-basis:31px; }
+  .tao-faq-list summary { font-size:13px; }
+  .tao-faq-list p { font-size:12px; padding-right:8px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .tao-inner-banner *, .tao-page-section *, .tao-service-section *, .tao-service-jump *, .tao-page-cta * { transition:none!important; animation:none!important; }
+}

@@ -1,0 +1,231 @@
+/* Visitor guide: scoped styles, in-memory answers and a quiet default state. */
+.tao-guide {
+  --guide-ink: #10233e;
+  --guide-muted: #5d6879;
+  --guide-paper: #fffdfa;
+  --guide-soft: #f0f3f8;
+  --guide-line: #dce3ec;
+  --guide-blue: #2054bf;
+  position: fixed;
+  z-index: 80;
+  right: 24px;
+  bottom: 22px;
+  color: var(--guide-ink);
+  font-family: Inter, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.tao-guide * { box-sizing: border-box; }
+.tao-guide button, .tao-guide input { font: inherit; }
+.tao-guide button { cursor: pointer; }
+.tao-guide-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 10px 19px 10px 12px;
+  border: 1px solid #4777d5;
+  border-radius: 999px;
+  background: #174ab4;
+  color: #fff;
+  box-shadow: 0 8px 28px rgba(9, 30, 68, .2);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+.tao-guide-toggle:hover { background: #123c94; }
+.tao-guide-toggle-icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(255, 255, 255, .65);
+  border-radius: 50%;
+  font-size: 18px;
+  font-family: Georgia, serif;
+}
+.tao-guide-panel {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  bottom: 68px;
+  right: 0;
+  width: min(390px, calc(100vw - 32px));
+  height: min(620px, calc(100vh - 128px));
+  height: min(620px, calc(100dvh - 128px));
+  overflow: hidden;
+  border: 1px solid var(--guide-line);
+  border-radius: 16px;
+  background: var(--guide-paper);
+  box-shadow: 0 22px 70px rgba(7, 23, 48, .25);
+}
+.tao-guide-panel[hidden] { display: none; }
+.tao-guide-head {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 11px;
+  padding: 17px 16px;
+  background: #0c213e;
+  color: #fff;
+}
+.tao-guide-mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 38px;
+  height: 38px;
+  border: 1px solid #c9a96d;
+  border-radius: 10px;
+  color: #e2c48a;
+  font: 600 24px Georgia, serif;
+}
+.tao-guide-heading { flex: 1; min-width: 0; }
+.tao-guide-heading h2 {
+  margin: 0;
+  color: #fff;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -.01em;
+}
+.tao-guide-heading p { margin: 3px 0 0; color: #c4cedc; font-size: 10px; }
+.tao-guide-close, .tao-guide-reset {
+  display: grid;
+  place-items: center;
+  flex: 0 0 30px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #e5ebf4;
+  font-size: 24px !important;
+}
+.tao-guide-reset { flex-basis: 35px; font-size: 9px !important; font-weight: 600; }
+.tao-guide-close:hover, .tao-guide-reset:hover { background: rgba(255, 255, 255, .12); }
+.tao-guide-description {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 13px 17px;
+  background: var(--guide-soft);
+  color: var(--guide-muted);
+  border-bottom: 1px solid var(--guide-line);
+  font-size: 11px;
+  line-height: 1.6;
+}
+.tao-guide-transcript {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 18px 16px 6px;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.tao-guide-message { margin: 0 0 15px; max-width: 100%; }
+.tao-guide-message-copy {
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid var(--guide-line);
+  border-radius: 3px 12px 12px 12px;
+  padding: 11px 13px;
+  background: var(--guide-soft);
+  color: var(--guide-ink);
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.tao-guide-message p { margin: 0 0 9px; white-space: pre-line; }
+.tao-guide-message p:last-child { margin-bottom: 0; }
+.tao-guide-message--user { display: flex; justify-content: flex-end; padding-left: 24px; }
+.tao-guide-message--user .tao-guide-message-copy {
+  border: 1px solid #2054bf;
+  border-radius: 12px 3px 12px 12px;
+  background: #2054bf;
+  color: #fff;
+}
+.tao-guide-links, .tao-guide-choices { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
+.tao-guide-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 7px 10px;
+  border: 1px solid var(--guide-blue);
+  border-radius: 5px;
+  color: var(--guide-blue);
+  background: transparent;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.45;
+  text-decoration: none;
+}
+.tao-guide-link::after { content: '→'; margin-left: 7px; }
+.tao-guide-link:hover { background: var(--guide-soft); }
+.tao-guide-choice {
+  min-height: 34px;
+  padding: 7px 10px;
+  border: 1px solid var(--guide-line);
+  border-radius: 6px;
+  background: var(--guide-paper);
+  color: var(--guide-ink);
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  line-height: 1.45;
+  text-align: left;
+}
+.tao-guide-choice:hover { border-color: var(--guide-blue); color: var(--guide-blue); }
+.tao-guide-form { flex: 0 0 auto; padding: 12px 14px 13px; border-top: 1px solid var(--guide-line); background: var(--guide-paper); }
+.tao-guide-input-label { display: block; color: var(--guide-muted); font-size: 10px; font-weight: 600; margin-bottom: 6px; }
+.tao-guide-input-row { display: flex; align-items: center; gap: 8px; }
+.tao-guide-input {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: 43px;
+  padding: 10px 11px;
+  border: 1px solid var(--guide-line);
+  border-radius: 7px;
+  background: var(--guide-paper);
+  color: var(--guide-ink);
+  font-size: 12px !important;
+}
+.tao-guide-input::placeholder { color: #737f91; opacity: 1; }
+.tao-guide-send {
+  flex: 0 0 42px;
+  height: 43px;
+  border: 1px solid #2054bf;
+  border-radius: 7px;
+  background: #2054bf;
+  color: #fff;
+  font-size: 21px !important;
+}
+.tao-guide-send:hover { background: #173e94; }
+.tao-guide-privacy { margin: 8px 0 0; color: var(--guide-muted); font-size: 9px; line-height: 1.6; }
+.tao-guide :where(a, button, input, [tabindex]):focus-visible { outline: 3px solid #c7a66b; outline-offset: 3px; }
+.tao-guide-transcript:focus-visible { outline-offset: -3px; }
+html[data-theme="dark"] .tao-guide {
+  --guide-ink: #edf3fb;
+  --guide-muted: #bac6d5;
+  --guide-paper: #11243c;
+  --guide-soft: #192f4b;
+  --guide-line: #334c6a;
+  --guide-blue: #a8c3ff;
+}
+@media (max-width: 680px) {
+  .tao-guide { right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); width: calc(100% - 24px); max-width: 390px; display: flex; justify-content: flex-end; pointer-events: none; }
+  .tao-guide-panel { width: 100%; bottom: 64px; height: min(620px, calc(100vh - 108px)); height: min(620px, calc(100dvh - 108px)); border-radius: 12px; pointer-events: auto; }
+  .tao-guide-toggle { min-height: 48px; padding-right: 16px; pointer-events: auto; }
+  .tao-guide-head { padding: 13px 12px; gap: 8px; }
+  .tao-guide-mark { flex-basis: 34px; height: 34px; }
+  .tao-guide-description { padding: 11px 14px; }
+  .tao-guide-input { font-size: 16px !important; }
+}
+@media (max-height: 540px) {
+  .tao-guide-panel { bottom: 60px; height: calc(100vh - 80px); height: calc(100dvh - 80px); }
+  .tao-guide-description { display: none; }
+  .tao-guide-head { padding-block: 8px; }
+  .tao-guide-privacy { display: none; }
+}
+@media print { .tao-guide { display: none; } }
