@@ -48,6 +48,7 @@ html { scroll-padding-top: calc(var(--header) + 20px); }
 @media (max-width: 1000px) {
   .nav { max-height: calc(100dvh - var(--header) - 22px); overflow-y: auto; gap: 3px; border-radius: 8px; box-shadow: var(--shadow); }
   .nav a { padding: 12px 8px; }
+  .portrait { width: min(100%, 600px); margin-inline: auto; }
 }
 @media (max-width: 680px) {
   :root { --header: 80px; }

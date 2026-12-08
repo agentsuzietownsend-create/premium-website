@@ -14,7 +14,7 @@ Olawale Taofeek's portfolio and services website. Static HTML, CSS and vanilla J
 
 The hero uses real HTML text and links over a decorative image. New visits default to the light theme, and the theme switch remembers explicit choices. The contact form opens the visitor's email application; it does not submit to a server.
 
-Portfolio entries are labeled as concept projects, not client engagements. The existing portrait SVGs embed low-resolution images and should be replaced with a sharp original portrait supplied by Olawale.
+Portfolio entries are labeled as concept projects, not client engagements. The homepage and About page use `assets/olawale-taofeek-portrait.jpg`, the original 1254 × 1254 portrait supplied by Olawale, with its framing and appearance preserved. Both uses include intrinsic image dimensions and lazy loading.
 
 ## Deployment
 
