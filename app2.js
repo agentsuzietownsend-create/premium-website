@@ -10,7 +10,7 @@ function home(){const featured=[['website-design',0],['website-design',5],['grap
       <h1 id="home-hero-title">Give your business an online presence <em>worth choosing.</em></h1>
       <p class="tao-hero-intro">I help businesses look credible, explain their value and make it easier for customers to take the next step—with thoughtful websites, design and digital marketing.</p>
       <div class="tao-hero-actions">
-        <a class="button tao-hero-primary" href="/contact" data-link>Discuss your project <span aria-hidden="true">↗</span></a>
+        <a class="button tao-hero-primary" href="/contact" data-link>Discuss your project <span aria-hidden="true">→</span></a>
         <a class="button tao-hero-secondary" href="/portfolio" data-link>Explore my work <span aria-hidden="true">→</span></a>
       </div>
       <p class="tao-hero-signature">TAO Business Growth <span aria-hidden="true">/</span> By Olawale Taofeek</p>
