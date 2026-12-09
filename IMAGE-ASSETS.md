@@ -24,3 +24,15 @@ Use case: stylized-concept. Asset type: premium wide website section background 
 ## Favicon
 
 The favicon adapts the owner-supplied TAO logo’s blue growth bars and gold swoosh into a compact transparent icon, using the built-in image-generation tool with the original logo as reference. The icon is exported at 16, 32 and 48 pixels inside `favicon.ico`, at 32 pixels as PNG, and at 180 pixels on an ivory background for Apple touch bookmarks. The full header logo is unchanged.
+
+## Selected website previews and graphic artwork
+
+The seven graphic artworks under `assets/portfolio-graphics/` were supplied by the site owner for this portfolio. Their layout, text, colours and aspect ratios are preserved; WebP thumbnail and full-resolution versions reduce file size without cropping or generative changes. The homepage features the Anita & Daniel Save the Date and Silver-Green Solar Power flyer. All seven are available in the enlarged portfolio gallery.
+
+The five images under `assets/portfolio-sites/` are browser captures of the linked homepages, captured on 9 December 2026 and resized for portfolio cards. AP Abuja and Haspol are project previews from the owner's Vercel account. The other three are explicitly labelled website references, credited to their respective creators; no TAO authorship or client results are asserted.
+
+- AP Abuja: https://ap-abuja-apart.vercel.app/
+- Haspol-Jinim Resources: https://haspol-integrated-services.vercel.app/
+- FFAM Agro Processing & Venture Limited: https://www.ffamap-ltd.org/
+- Oydam Solar World: https://www.oydamsolar.com/
+- Rosey Foods & Cuisine: https://www.roseyfoodsandcuisine.com/

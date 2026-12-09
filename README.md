@@ -8,25 +8,31 @@ Olawale Taofeek's portfolio and services website. Static HTML, CSS and vanilla J
 - `app2.js`: homepage, selected-work cards, digital-economy section and 24px split quote.
 - `app3.js`: routing, articles, shared bindings and page titles.
 - `pages.js` / `pages.css`: compact image banners, About, six alternating service sections and Contact.
-- `portfolio.js` / `portfolio.css`: eight original demonstration projects with working preview interactions.
+- `portfolio.js` / `portfolio.css`: live website cards, a seven-image artwork gallery and four original demonstration projects.
 - `chat.js` / `chat.css`: local FAQ and guided service selection. It uses grounded rules, not an external AI model; it does not store or send conversations.
 - `styles1.css`, `styles2.css`, `styles3.css` and `enhancements.css`: foundation, hero, shared identity and homepage refinements.
 - `vercel.json`: direct-page SPA fallback. Do not combine the `/index.html` rewrite with `cleanUrls: true`.
 
-## Live concepts
+## Selected work and portfolio
 
-Each is clearly labelled an original demonstration for a fictional brand, not a completed client engagement.
+The homepage shows exactly four entries: AP Abuja, Haspol-Jinim Resources, Anita & Daniel's Save the Date, and the Silver-Green Solar Power flyer.
 
-- `/work/northline-strategy`: consulting website and local enquiry preview.
-- `/work/solace-wellness`: wellness website and appointment-selection preview.
-- `/work/form-launch-campaign`: three original launch graphics, expandable.
-- `/work/page-and-voice`: three original author/editorial graphics, expandable.
-- `/work/serein-skin`: demonstration skincare shop with filters and bag controls.
-- `/work/clay-and-form`: demonstration homeware shop with filters and bag controls.
-- `/work/clearpath-enquiry-flow`: illustrative before/after workflow and simulation.
+The complete portfolio contains five website links, seven owner-supplied graphic artworks and four clearly labelled concepts. Website cards open the actual external sites in new tabs. FFAM, Oydam Solar and Rosey Foods are labelled website references and credited to their respective creators; they are not claimed as TAO client work. AP Abuja and Haspol are project previews from the owner's Vercel account.
+
+Graphic thumbnails open a native full-artwork dialog without navigating away. The dialog preserves each artwork's aspect ratio and supports previous/next buttons, arrow keys, Home/End, Escape, backdrop dismissal and focus return. Thumbnails and full-resolution WebP files are under `assets/portfolio-graphics/`; real website captures are under `assets/portfolio-sites/`.
+
+## Retained interactive concepts
+
+Each concept is clearly labelled as a demonstration for a fictional brand.
+
+- `/work/serein-skin`: skincare shop with filters and bag controls.
+- `/work/clay-and-form`: homeware shop with filters and bag controls.
+- `/work/clearpath-enquiry-flow`: before/after workflow and local simulation.
 - `/work/morrow-brand-system`: brand board and campaign-plan tabs.
 
-Demo forms and carts never submit bookings, messages, orders or payments. The site's contact form opens the visitor's email application for review and sending. WhatsApp and email are the available direct contact channels.
+The removed Northline/Solace routes display the Website Design category. Removed FORM/Page & Voice routes display the Graphic Design gallery.
+
+Demo carts never submit orders or payments. The site's contact form opens the visitor's email application for review and sending. WhatsApp and email are the direct contact channels. The FAQ guide distinguishes live links, artwork previews and original concepts.
 
 ## Assets
 

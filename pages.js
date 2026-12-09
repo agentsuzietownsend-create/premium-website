@@ -149,7 +149,7 @@ function servicesPageNew() {
           <ul class="tao-deliverables">${s.items.map(item => `<li>${item}</li>`).join('')}</ul>
           <div class="tao-service-tags">${s.tags.map(tag => `<span>${tag}</span>`).join('')}</div>
           <p class="tao-service-fit">${s.fit}</p>
-          <div class="tao-service-actions"><a class="button" href="/contact" data-link>${s.cta} <span aria-hidden="true">→</span></a><a class="text-link" href="/portfolio/${s.category}" data-link>Explore concepts <span aria-hidden="true">→</span></a></div>
+          <div class="tao-service-actions"><a class="button" href="/contact" data-link>${s.cta} <span aria-hidden="true">→</span></a><a class="text-link" href="/portfolio/${s.category}" data-link>Explore work <span aria-hidden="true">→</span></a></div>
         </div>
         <div class="tao-service-media">${s.image ? `<img src="${s.image}" alt="${s.alt}" width="1200" height="900" loading="lazy" decoding="async"><span class="tao-service-media-label">${s.label}</span>` : taoAutomationVisual()}</div>
       </div>
@@ -196,7 +196,7 @@ function contactPage() {
         <details><summary>How long does a project take?</summary><p>Timing depends on the agreed scope, content readiness and feedback. We can discuss a practical schedule once the requirements are clear.</p></details>
         <details><summary>Can you improve my existing website?</summary><p>Yes. Share the website link and the parts you want to improve. We can look at its design, content, mobile experience and customer journey before agreeing the work.</p></details>
         <details><summary>What if I do not have all my content ready?</summary><p>Start with what you have. Tell me which photographs, brand assets, product details or written content are available, and we can identify what is still needed.</p></details>
-        <details><summary>Are the portfolio concepts completed client projects?</summary><p>The work labelled as a concept is an original demonstration of a possible design or workflow. It is presented to help you explore directions, rather than as a completed client engagement.</p></details>
+        <details><summary>What can I explore in the portfolio?</summary><p>Open the live AP Abuja and Haspol project previews, explore selected website references, or enlarge the graphic designs. Ecommerce, automation and branding demonstrations are clearly labelled as original concepts. Reference websites are credited to their respective creators.</p></details>
         <details><summary>How do I get started?</summary><p>Send a WhatsApp message, email me directly or use the enquiry form above. A short description of your business and the help you need is enough to start the conversation.</p></details>
       </div>
     </div>

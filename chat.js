@@ -146,12 +146,12 @@
       return reply('TAO offers six connected services: website design, graphic and Canva design, ecommerce, automation and funnels, digital marketing, and author or personal brand presence. Which would you like to explore?', [{ label: 'View all six services', href: '/services' }], serviceChoices);
     }
     if (/\b(buy|purchase|checkout|place an order|cart)\b/.test(q) && (String(context.route || '').startsWith('/work/') || /\b(demo|example|sample|portfolio)\b/.test(q))) {
-      return reply('The portfolio store is an interactive demonstration. Its sample products and cart show the shopping experience; they do not process real orders or payments. To discuss a real store for your business, contact Olawale.', [{ label: 'Discuss an online store', href: '/contact' }]);
+      return reply('The ecommerce concept previews on this site are interactive demonstrations. Their sample products and carts show the shopping experience; they do not process real orders or payments. Selected live website links open separate businesses’ websites. To discuss a store for your business, contact Olawale.', [{ label: 'Discuss an online store', href: '/contact' }]);
     }
     if (/\b(portfolio|example|examples|demo|demos|sample|samples|previous work|past work|case stud|real clients|client projects|completed projects|before and after|before after)\b/.test(q)) {
       const specific = service ? serviceLinks(service).slice(1) : [{ label: 'Open the portfolio', href: '/portfolio' }];
       const automationNote = service === 'automation' ? ' The automation example compares a manual process with a proposed organised workflow; it is illustrative, not a measured client result.' : '';
-      return reply('The portfolio contains original demonstration concepts with interactive previews, including websites, graphics, ecommerce, automation and brand marketing. They show possible creative directions and are clearly labelled as concepts, not completed client engagements.' + automationNote, specific, [
+      return reply('The portfolio includes selected live website links, an uploaded graphic design gallery you can click to enlarge, and clearly labelled ecommerce, automation and brand concepts. The concept previews illustrate possible directions, not measured client results. Explore a category to see the work and examples available.' + automationNote, specific, [
         { label: 'Website examples', question: 'Show me website examples' },
         { label: 'Store examples', question: 'Show me ecommerce examples' },
         { label: 'Design examples', question: 'Show me graphic design examples' }
@@ -214,7 +214,7 @@
       const followups = (guidedSteps[foundService] || []).map(step => ({ label: step.label, question: step.question }));
       return reply(info.text + '\n\n' + info.question, serviceLinks(foundService), followups.concat([{ label: 'Pricing & timeline', question: 'How much will it cost and how long will it take?' }]));
     }
-    return reply('I can help with TAO’s services, portfolio concepts and the steps for starting a project. I don’t have a reliable answer to that question in the website information. Olawale can give you a tailored answer directly.', contactLinks(), initialChoices);
+    return reply('I can help with TAO’s services, selected live website links, the graphic design gallery, labelled concepts and the steps for starting a project. I don’t have a reliable answer to that question in the website information. Olawale can give you a tailored answer directly.', contactLinks(), initialChoices);
   }
 
   let host = null;

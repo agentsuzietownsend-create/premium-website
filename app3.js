@@ -20,11 +20,12 @@ function render() {
   reveal();
   bindWorkDemo();
   mountVisitorChat();
-  const titles = {'/about':'About Olawale', '/services':'Services', '/portfolio':'Concept Portfolio', '/articles':'Articles & Insights', '/contact':'Discuss Your Project'};
+  const titles = {'/about':'About Olawale', '/services':'Services', '/portfolio':'Portfolio', '/articles':'Articles & Insights', '/contact':'Discuss Your Project'};
   const category = cats.find(c => p === '/portfolio/' + c[0]);
   const post = articles.find(a => p === '/articles/' + a[0]);
   const project = TAO_PROJECTS.find(item => p === '/work/' + item.slug);
-  const pageTitle = titles[p] || category?.[1] || post?.[2] || project?.title || 'Page Not Found';
+  const archivedCategory = typeof PF_ARCHIVED_ROUTES !== 'undefined' && p.startsWith('/work/') ? PF_CATEGORIES.find(c => c[0] === PF_ARCHIVED_ROUTES[p.split('/')[2]]) : null;
+  const pageTitle = titles[p] || category?.[1] || post?.[2] || project?.title || archivedCategory?.[1] || 'Page Not Found';
   document.title = p === '/' ? 'TAO Business Growth — Websites, Design & Digital Marketing' : `${pageTitle} — TAO Business Growth`;
   document.querySelectorAll('#nav a').forEach(a => {
     if (a.pathname === p || (a.pathname !== '/' && p.startsWith(a.pathname + '/')) || (a.pathname === '/portfolio' && p.startsWith('/work/'))) a.setAttribute('aria-current', 'page');
