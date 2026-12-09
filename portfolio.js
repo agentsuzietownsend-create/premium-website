@@ -1,5 +1,5 @@
-/* Original TAO demonstration projects. These are not client engagements. */
-// Live project assets are supplied by the portfolio owner.
+/* TAO portfolio: project previews, external design references, artwork and original concepts. */
+// External references retain the identity and ownership of their respective brands.
 const PF_WEBSITE_PROJECTS = [
   {
     "slug": "ap-abuja",
@@ -70,6 +70,26 @@ const PF_WEBSITE_PROJECTS = [
     "kind": "Website reference",
     "reference": true,
     "featured": false
+  }
+];
+const PF_ECOMMERCE_PROJECTS = [
+  {
+    slug:'aesop',category:'ecommerce',mode:'website',title:'Aesop',
+    url:'https://www.aesop.com/',image:'/assets/portfolio-sites/aesop.webp',imageAlt:'Aesop online store product collection preview',width:1000,height:631,
+    summary:'An online store for skin, hair and body care, with considered product presentation and category-led browsing.',
+    kind:'Ecommerce reference',reference:true,featured:true
+  },
+  {
+    slug:'smilewears',category:'ecommerce',mode:'website',title:'Smilewears',
+    url:'https://www.smilewears.online/',image:'/assets/portfolio-sites/smilewears.webp',width:1000,height:631,
+    summary:'A footwear storefront pairing men’s shoes with wardrobe guidance and personal style recommendations.',
+    kind:'Ecommerce reference',reference:true,featured:true
+  },
+  {
+    slug:'hingees',category:'ecommerce',mode:'website',title:'Hingees',
+    url:'https://hingees.com/',image:'/assets/portfolio-sites/hingees.webp',width:1000,height:631,
+    summary:'A lifestyle store bringing apparel, footwear and everyday accessories into one shopping experience.',
+    kind:'Ecommerce reference',reference:true,featured:false
   }
 ];
 const PF_GRAPHIC_PROJECTS = [
@@ -192,7 +212,7 @@ const PF_CONCEPT_PROJECTS = [
   {slug:'clearpath-enquiry-flow',category:'automation',mode:'concept',title:'ClearPath Enquiry Flow',summary:'A before-and-after workflow showing how an enquiry can move from capture to human follow-up.',kind:'Process simulation',tone:'clearpath',deliverables:['Process mapping','Lead routing','Follow-up walkthrough']},
   {slug:'morrow-brand-system',category:'marketing',mode:'concept',title:'Morrow Brand System',summary:'A connected identity, messaging and campaign plan for a fictional independent studio.',kind:'Brand & campaign concept',tone:'morrow',deliverables:['Visual identity','Campaign messaging','Content plan']}
 ];
-const TAO_PROJECTS = [...PF_WEBSITE_PROJECTS, ...PF_GRAPHIC_PROJECTS, ...PF_CONCEPT_PROJECTS];
+const TAO_PROJECTS = [...PF_WEBSITE_PROJECTS, ...PF_GRAPHIC_PROJECTS, ...PF_ECOMMERCE_PROJECTS, ...PF_CONCEPT_PROJECTS];
 const PF_ARCHIVED_ROUTES = {'northline-strategy':'website-design','solace-wellness':'website-design','form-launch-campaign':'graphic-design','page-and-voice':'graphic-design'};
 const PF_CATEGORIES = [['website-design','Website Design'],['graphic-design','Graphic Design'],['ecommerce','Ecommerce'],['automation','Automation & Funnels'],['marketing','Brand & Marketing']];
 function pfEsc(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -211,8 +231,9 @@ function pfVisual(p){
 }
 function pfCard(p){
  if(p.mode==='website'){
-  const title=pfEsc(p.title),url=pfEsc(p.url),domain=pfEsc(new URL(p.url).hostname.replace(/^www\./,''));
-  return `<article class="pf-card pf-website-card${p.reference?' pf-reference-card':''}"><a class="pf-card-art pf-website-thumb" href="${url}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><div class="pf-browser-chrome"><span class="pf-browser-dots"><i></i><i></i><i></i></span><span>${domain}</span><span>↗</span></div><div class="pf-browser-screen"><img src="${pfEsc(p.image)}" alt="${title} website homepage" width="${p.width||1440}" height="${p.height||1000}" loading="lazy" decoding="async"></div></a><div class="pf-card-copy"><div class="pf-card-meta"><span>${pfEsc(p.kind||'Website design')}</span><span>${p.reference?'External reference':'Project preview'}</span></div><h3>${title}</h3><p>${pfEsc(p.summary)}</p><a class="pf-preview-link" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Visit ${title} website (opens in a new tab)">Visit website <span aria-hidden="true">↗</span></a></div></article>`;
+  const title=pfEsc(p.title),url=pfEsc(p.url),domain=pfEsc(new URL(p.url).hostname.replace(/^www\./,'')),destination=p.category==='ecommerce'?'store':'website';
+  const externalArrow='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg>';
+  return `<article class="pf-card pf-website-card${p.category==='ecommerce'?' pf-ecommerce-card':''}${p.reference?' pf-reference-card':''}"><a class="pf-card-art pf-website-thumb" href="${url}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><div class="pf-browser-chrome"><span class="pf-browser-dots"><i></i><i></i><i></i></span><span>${domain}</span><span>${externalArrow}</span></div><div class="pf-browser-screen"><img src="${pfEsc(p.image)}" alt="${pfEsc(p.imageAlt||`${p.title} ${destination} homepage`)}" width="${p.width||1440}" height="${p.height||1000}" loading="lazy" decoding="async"></div></a><div class="pf-card-copy"><div class="pf-card-meta"><span>${pfEsc(p.kind||'Website design')}</span><span>${p.reference?'External reference':'Project preview'}</span></div><h3>${title}</h3><p>${pfEsc(p.summary)}</p><a class="pf-preview-link" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Visit ${title} ${destination} (opens in a new tab)">Visit ${destination} <span aria-hidden="true">${externalArrow}</span></a></div></article>`;
  }
  if(p.mode==='graphic'){
   const title=pfEsc(p.title);
@@ -225,8 +246,8 @@ function pfGalleryDialog(){
  return `<dialog id="pf-gallery-dialog" class="pf-gallery-dialog" aria-labelledby="pf-gallery-title" aria-describedby="pf-gallery-description"><div class="pf-gallery-topbar"><div><span class="pf-gallery-counter" id="pf-gallery-counter"></span><h2 id="pf-gallery-title">Graphic design preview</h2></div><button type="button" class="pf-gallery-close" data-gallery-close aria-label="Close artwork preview" autofocus>×</button></div><p class="pf-sr-only" id="pf-gallery-description">Full artwork preview. Use the Previous and Next buttons or the left and right arrow keys to browse. Press Escape to close.</p><div class="pf-gallery-stage"><img id="pf-gallery-image" alt="" decoding="async"></div><div class="pf-gallery-bottom"><button type="button" class="pf-gallery-nav" data-gallery-prev aria-label="Previous artwork"><span aria-hidden="true">←</span> Previous</button><p id="pf-gallery-caption"></p><button type="button" class="pf-gallery-nav" data-gallery-next aria-label="Next artwork">Next <span aria-hidden="true">→</span></button></div><p class="pf-sr-only" id="pf-gallery-announcement" aria-live="polite" aria-atomic="true"></p></dialog>`;
 }
 function featuredWork(){
- const featured=[...PF_WEBSITE_PROJECTS.filter(p=>p.featured).slice(0,2),...PF_GRAPHIC_PROJECTS.filter(p=>p.featured).slice(0,2)];
- return `<section class="section pf-featured" id="selected-work"><div class="container"><div class="section-head"><div><span class="kicker">SELECTED WORK</span><h2>See the work.<br><em>Explore the details.</em></h2><p class="intro">A selection of websites and visual design. Visit the live sites or take a closer look at the artwork.</p></div><a class="button ghost" href="/portfolio" data-link>View all work →</a></div><div class="pf-grid">${featured.map(pfCard).join('')}</div></div>${pfGalleryDialog()}</section>`;
+ const featured=[...PF_WEBSITE_PROJECTS.filter(p=>p.featured).slice(0,2),...PF_GRAPHIC_PROJECTS.filter(p=>p.featured).slice(0,2),...PF_ECOMMERCE_PROJECTS.filter(p=>p.featured).slice(0,2)];
+ return `<section class="section pf-featured" id="selected-work"><div class="container"><div class="section-head"><div><span class="kicker">SELECTED WORK</span><h2>See the work.<br><em>Explore the details.</em></h2><p class="intro">Website projects, visual design and ecommerce references. Visit the live sites or take a closer look at the artwork.</p></div><a class="button ghost" href="/portfolio" data-link>View all work →</a></div><div class="pf-grid">${featured.map(pfCard).join('')}</div></div>${pfGalleryDialog()}</section>`;
 }
 function portfolioPage(cat){
  const category=PF_CATEGORIES.find(c=>c[0]===cat);
@@ -235,14 +256,14 @@ function portfolioPage(cat){
  const descriptions={
   'website-design':'AP Abuja and Haspol-Jinim Resources are project previews. The other three sites are external website references, credited to their respective creators and not presented as TAO client work. Each link opens the live site in a new tab.',
   'graphic-design':'A collection of graphic design work. Select any artwork to see the complete design and browse the gallery.',
-  'ecommerce':'Original storefront concepts with sample products and interactive shopping bags. These are demonstrations for fictional brands, with no real purchases or client results.',
+  'ecommerce':'Explore Aesop, Smilewears and Hingees as ecommerce design references, then try two original storefront demonstrations. External stores open in a new tab; concept shops use sample products.',
   'automation':'An original workflow demonstration showing a possible approach to organising enquiries and follow-up. The scenario is illustrative and sends no real messages.',
   'marketing':'An original brand and campaign concept for a fictional studio, showing how identity, messaging and content can work together.'
  };
  const title=cat?`${category[1]}, up close.`:'Explore the work. Find your next direction.';
- const description=cat?descriptions[cat]:'Website projects and references, graphic design, and clearly labelled demonstrations of ecommerce, automation and brand ideas.';
+ const description=cat?descriptions[cat]:'Explore website projects, ecommerce references, graphic design and original concepts for stores, automation and branding.';
  const grid=(projects,graphic=false)=>`<div class="pf-grid${graphic?' pf-graphics-grid':''}">${projects.map(pfCard).join('')}</div>`;
- const work=cat?grid(selected,cat==='graphic-design'):PF_CATEGORIES.map(([slug,label])=>`<section class="pf-collection" aria-labelledby="pf-collection-${slug}"><div class="pf-collection-heading"><div><span class="kicker">${slug==='website-design'?'VISIT THE WEBSITES':slug==='graphic-design'?'EXPLORE THE ARTWORK':'ORIGINAL DEMONSTRATIONS'}</span><h3 id="pf-collection-${slug}">${label}</h3><p>${descriptions[slug]}</p></div><a class="text-link" href="/portfolio/${slug}" data-link>View ${label.toLowerCase()} <span aria-hidden="true">→</span></a></div>${grid(TAO_PROJECTS.filter(p=>p.category===slug),slug==='graphic-design')}</section>`).join('');
+ const work=cat?grid(selected,cat==='graphic-design'):PF_CATEGORIES.map(([slug,label])=>`<section class="pf-collection" aria-labelledby="pf-collection-${slug}"><div class="pf-collection-heading"><div><span class="kicker">${slug==='website-design'?'VISIT THE WEBSITES':slug==='graphic-design'?'EXPLORE THE ARTWORK':slug==='ecommerce'?'STOREFRONT REFERENCES & DEMOS':'ORIGINAL DEMONSTRATIONS'}</span><h3 id="pf-collection-${slug}">${label}</h3><p>${descriptions[slug]}</p></div><a class="text-link" href="/portfolio/${slug}" data-link>View ${label.toLowerCase()} <span aria-hidden="true">→</span></a></div>${grid(TAO_PROJECTS.filter(p=>p.category===slug),slug==='graphic-design')}</section>`).join('');
  return innerBanner({eyebrow:'PORTFOLIO / SELECTED WORK',title,description,image:'/assets/digital-ecosystem.webp'})+`<section class="section pf-index"><div class="container"><nav class="pf-filter" aria-label="Portfolio categories"><a href="/portfolio" data-link ${!cat?'aria-current="page"':''}>All work <span>${TAO_PROJECTS.length}</span></a>${PF_CATEGORIES.map(c=>`<a href="/portfolio/${c[0]}" data-link ${cat===c[0]?'aria-current="page"':''}>${c[1]} <span>${TAO_PROJECTS.filter(p=>p.category===c[0]).length}</span></a>`).join('')}</nav>${cat?`<div class="pf-introduction"><h2>${category[1]}</h2><p>${descriptions[cat]}</p></div>`:''}${work}<div class="pf-enquiry"><div><span class="kicker">SEE A DIRECTION YOU LIKE?</span><h3>Let's shape it around your business.</h3><p>Your audience, offer and goals will guide the final design.</p></div><a href="/contact" data-link class="button">Discuss your project →</a></div></div>${pfGalleryDialog()}</section>`;
 }
 function pfBindGallery(root){

@@ -94,7 +94,7 @@
 
   function serviceFrom(question) {
     if (/\b(author|authors|book|books|writer|writers|personal brand|creator)\b/.test(question)) return 'authors';
-    if (/\b(ecommerce|e commerce|shopify|etsy|online store|online shop|sell products|selling products|storefront|product page)\b/.test(question)) return 'ecommerce';
+    if (/\b(ecommerce|e commerce|shopify|etsy|online store|online shop|sell products|selling products|storefront|product page|aesop|smilewears|hingees)\b/.test(question)) return 'ecommerce';
     if (/\b(automation|automate|automated|funnel|funnels|crm|follow up|workflow|workflows|lead capture|onboarding)\b/.test(question)) return 'automation';
     if (/\b(graphic|graphics|canva|flyer|flyers|presentation|presentations|logo|logos|visual identity|branding|brand refresh|social graphics|social design)\b/.test(question)) return 'graphic-design';
     if (/\b(marketing|seo|content strategy|social media|ads|advertising|visibility|awareness)\b/.test(question)) return 'marketing';
@@ -145,13 +145,17 @@
     if (/\b(what do you do|what do you offer|your services|all services|list services)\b/.test(q)) {
       return reply('TAO offers six connected services: website design, graphic and Canva design, ecommerce, automation and funnels, digital marketing, and author or personal brand presence. Which would you like to explore?', [{ label: 'View all six services', href: '/services' }], serviceChoices);
     }
-    if (/\b(buy|purchase|checkout|place an order|cart)\b/.test(q) && (String(context.route || '').startsWith('/work/') || /\b(demo|example|sample|portfolio)\b/.test(q))) {
-      return reply('The ecommerce concept previews on this site are interactive demonstrations. Their sample products and carts show the shopping experience; they do not process real orders or payments. Selected live website links open separate businesses’ websites. To discuss a store for your business, contact Olawale.', [{ label: 'Discuss an online store', href: '/contact' }]);
+    if (/\b(aesop|smilewears|hingees)\b/.test(q)) {
+      return reply('Aesop, Smilewears and Hingees are included as live ecommerce references for browsing storefront design and product presentation. They are external stores, with their own shopping and checkout terms, and are not presented as TAO client projects. Aesop and Smilewears also appear in Selected Work on the homepage. Explore the Ecommerce category or discuss the direction you want for your store with Olawale.', [{ label: 'Explore ecommerce references', href: '/portfolio/ecommerce' }, { label: 'Discuss your store', href: '/contact' }]);
+    }
+    if (/\b(buy|purchase|checkout|place an order|cart)\b/.test(q) && (String(context.route || '').startsWith('/work/') || String(context.route || '').startsWith('/portfolio/ecommerce') || /\b(demo|example|sample|portfolio)\b/.test(q))) {
+      return reply('The local Serein Skin and Clay & Form previews are interactive demonstrations; their sample carts do not process real orders or payments. Aesop, Smilewears and Hingees links open external stores, where each business’s own shopping and checkout terms apply. To discuss a store for your business, contact Olawale.', [{ label: 'Explore ecommerce examples', href: '/portfolio/ecommerce' }, { label: 'Discuss an online store', href: '/contact' }]);
     }
     if (/\b(portfolio|example|examples|demo|demos|sample|samples|previous work|past work|case stud|real clients|client projects|completed projects|before and after|before after)\b/.test(q)) {
       const specific = service ? serviceLinks(service).slice(1) : [{ label: 'Open the portfolio', href: '/portfolio' }];
       const automationNote = service === 'automation' ? ' The automation example compares a manual process with a proposed organised workflow; it is illustrative, not a measured client result.' : '';
-      return reply('The portfolio includes selected live website links, an uploaded graphic design gallery you can click to enlarge, and clearly labelled ecommerce, automation and brand concepts. The concept previews illustrate possible directions, not measured client results. Explore a category to see the work and examples available.' + automationNote, specific, [
+      const ecommerceNote = service === 'ecommerce' ? ' The Ecommerce category includes Aesop, Smilewears and Hingees as external references alongside two original storefront demos.' : '';
+      return reply('The portfolio includes live website projects, selected website and ecommerce references, an uploaded graphic design gallery you can click to enlarge, and clearly labelled ecommerce, automation and brand concepts. The concept previews illustrate possible directions, not measured client results. Explore a category to see the work and examples available.' + ecommerceNote + automationNote, specific, [
         { label: 'Website examples', question: 'Show me website examples' },
         { label: 'Store examples', question: 'Show me ecommerce examples' },
         { label: 'Design examples', question: 'Show me graphic design examples' }
@@ -214,7 +218,7 @@
       const followups = (guidedSteps[foundService] || []).map(step => ({ label: step.label, question: step.question }));
       return reply(info.text + '\n\n' + info.question, serviceLinks(foundService), followups.concat([{ label: 'Pricing & timeline', question: 'How much will it cost and how long will it take?' }]));
     }
-    return reply('I can help with TAO’s services, selected live website links, the graphic design gallery, labelled concepts and the steps for starting a project. I don’t have a reliable answer to that question in the website information. Olawale can give you a tailored answer directly.', contactLinks(), initialChoices);
+    return reply('I can help with TAO’s services, live website and ecommerce references, the graphic design gallery, labelled concepts and the steps for starting a project. I don’t have a reliable answer to that question in the website information. Olawale can give you a tailored answer directly.', contactLinks(), initialChoices);
   }
 
   let host = null;

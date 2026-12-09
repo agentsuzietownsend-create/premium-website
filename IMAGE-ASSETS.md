@@ -29,10 +29,20 @@ The favicon adapts the owner-supplied TAO logo’s blue growth bars and gold swo
 
 The seven graphic artworks under `assets/portfolio-graphics/` were supplied by the site owner for this portfolio. Their layout, text, colours and aspect ratios are preserved; WebP thumbnail and full-resolution versions reduce file size without cropping or generative changes. The homepage features the Anita & Daniel Save the Date and Silver-Green Solar Power flyer. All seven are available in the enlarged portfolio gallery.
 
-The five images under `assets/portfolio-sites/` are browser captures of the linked homepages, captured on 9 December 2026 and resized for portfolio cards. AP Abuja and Haspol are project previews from the owner's Vercel account. The other three are explicitly labelled website references, credited to their respective creators; no TAO authorship or client results are asserted.
+The five website-design images under `assets/portfolio-sites/` are browser captures of the linked homepages, captured on 9 December 2026 and resized for portfolio cards. AP Abuja and Haspol are project previews from the owner's Vercel account. The other three are explicitly labelled website references, credited to their respective creators; no TAO authorship or client results are asserted.
 
 - AP Abuja: https://ap-abuja-apart.vercel.app/
 - Haspol-Jinim Resources: https://haspol-integrated-services.vercel.app/
 - FFAM Agro Processing & Venture Limited: https://www.ffamap-ltd.org/
 - Oydam Solar World: https://www.oydamsolar.com/
 - Rosey Foods & Cuisine: https://www.roseyfoodsandcuisine.com/
+
+## Ecommerce reference previews
+
+Three additional browser captures were prepared on 9 December 2026 and saved as 1000 × 631 WebP previews under `assets/portfolio-sites/`. They identify external ecommerce references, with links to their respective stores; they do not assert TAO authorship or a client relationship. Aesop and Smilewears are also featured on the homepage.
+
+- `aesop.webp`: https://www.aesop.com/ — a crop of the homepage's Festive Gift Kits product collection. The collection was used because the hero imagery did not load during capture. The crop preserves the actual product presentation and excludes the unavailable hero and loading controls.
+- `smilewears.webp`: https://www.smilewears.online/ — homepage hero showing the men's footwear and personal-style proposition.
+- `hingees.webp`: https://hingees.com/ — homepage hero showing the Encore footwear collection.
+
+The original Serein Skin and Clay & Form interactive storefront concepts remain clearly labelled as original demonstrations in the Ecommerce category.
