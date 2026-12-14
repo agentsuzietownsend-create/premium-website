@@ -54,3 +54,9 @@
  .section { padding:64px 0; }
  .tao-ecosystem-copy h2 { font-size:35px; }
 }
+
+/* Preserve the full TBG Solution artwork within compact header and footer branding. */
+.header .brand.tao-brand { width: 156px; height: 61px; border-radius: 4px; background: #fff; }
+.footer .brand.tao-brand { width: 188px; height: 82px; background: #fff; border-radius: 5px; }
+.brand.tao-brand .tao-brand-image { object-fit: contain; object-position: center; }
+@media (max-width: 680px) { .header .brand.tao-brand { width: 136px; height: 56px; } }
