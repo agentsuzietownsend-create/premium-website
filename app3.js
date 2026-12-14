@@ -26,7 +26,7 @@ function render() {
   const project = TAO_PROJECTS.find(item => p === '/work/' + item.slug);
   const archivedCategory = typeof PF_ARCHIVED_ROUTES !== 'undefined' && p.startsWith('/work/') ? PF_CATEGORIES.find(c => c[0] === PF_ARCHIVED_ROUTES[p.split('/')[2]]) : null;
   const pageTitle = titles[p] || category?.[1] || post?.[2] || project?.title || archivedCategory?.[1] || 'Page Not Found';
-  document.title = p === '/' ? 'TAO Business Growth — Websites, Design & Digital Marketing' : `${pageTitle} — TAO Business Growth`;
+  document.title = p === '/' ? 'TBG Solution' : `${pageTitle} — TBG Solution`;
   document.querySelectorAll('#nav a').forEach(a => {
     if (a.pathname === p || (a.pathname !== '/' && p.startsWith(a.pathname + '/')) || (a.pathname === '/portfolio' && p.startsWith('/work/'))) a.setAttribute('aria-current', 'page');
   });
