@@ -42,15 +42,15 @@ function aboutPage() {
       </div>
       <div class="tbg-team-grid">
         <article class="tbg-team-card">
-          <img src="/assets/team-olawale.webp" width="240" height="300" loading="lazy" decoding="async" alt="Olawale Taofeek">
+          <img src="/assets/olawale-taofeek-portrait.jpg" width="1254" height="1254" loading="lazy" decoding="async" alt="Olawale Taofeek">
           <div class="tbg-team-card-copy"><span class="tbg-team-number">01 / LEADERSHIP</span><h3>Olawale Taofeek</h3><p>Founder / CEO</p></div>
         </article>
         <article class="tbg-team-card">
-          <img src="/assets/team-joseph.webp" width="240" height="300" loading="lazy" decoding="async" alt="Joseph Bright">
+          <picture><source srcset="/assets/team-joseph-hd.avif" type="image/avif"><img src="/assets/team-joseph.webp" width="480" height="600" loading="lazy" decoding="async" alt="Joseph Bright"></picture>
           <div class="tbg-team-card-copy"><span class="tbg-team-number">02 / THE TEAM</span><h3>Joseph Bright</h3><p>Member</p></div>
         </article>
         <article class="tbg-team-card">
-          <img src="/assets/team-mikail.webp" width="192" height="240" loading="lazy" decoding="async" alt="Mikail Afeez">
+          <picture><source srcset="/assets/team-mikail-hd.avif" type="image/avif"><img src="/assets/team-mikail.webp" width="480" height="600" loading="lazy" decoding="async" alt="Mikail Afeez"></picture>
           <div class="tbg-team-card-copy"><span class="tbg-team-number">03 / THE TEAM</span><h3>Mikail Afeez</h3><p>Member</p></div>
         </article>
       </div>

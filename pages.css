@@ -208,3 +208,8 @@
  .tbg-team-card:first-child { grid-column:auto; }
  .tbg-team-card { max-width:370px; width:100%; margin-inline:auto; }
 }
+
+/* Higher resolution team photographs, with stable frames and no stretching. */
+.tbg-team-card picture { display:block; width:100%; }
+.tbg-team-card img { width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; object-position:center 30%; image-rendering:auto; }
+.tbg-team-grid { justify-content:center; }
