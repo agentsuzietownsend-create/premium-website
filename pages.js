@@ -13,7 +13,7 @@ function innerBanner({eyebrow = '', title = '', description = '', image = '/asse
 
 function aboutPage() {
   return `${innerBanner({
-    eyebrow: 'ABOUT TAO BUSINESS GROWTH',
+    eyebrow: 'ABOUT TBG SOLUTION',
     title: 'A thoughtful partner for your digital presence.',
     description: 'Design, technology and marketing, connected around what your business needs next.',
     image: '/assets/tao-hero-workspace.webp'
@@ -25,12 +25,34 @@ function aboutPage() {
         <div class="tao-photo-caption"><strong>Olawale Taofeek</strong><span>Design · Digital Marketing · Technology</span></div>
       </div>
       <div class="tao-page-copy">
-        <span class="kicker">THE PERSON BEHIND TAO</span>
+        <span class="kicker">THE FOUNDER OF TBG SOLUTION</span>
         <h2>Hello, I’m Olawale.<br><em>Let’s make your business easier to choose.</em></h2>
         <p>I bring website design, visual communication and practical digital marketing together to help businesses present themselves with more clarity and confidence.</p>
         <p>A good online experience should answer a visitor’s questions: what you offer, who it is for, and how to take the next step. That is where I begin, whether I’m shaping a website, a campaign or a simple enquiry flow.</p>
-        <p>Through TAO Business Growth, I work across websites, graphic design, ecommerce, automation and personal brand presence. The aim is a connected experience that makes sense for your business and the people you want to reach.</p>
+        <p>Through TBG Solution, I work across websites, graphic design, ecommerce, automation and personal brand presence. The aim is a connected experience that makes sense for your business and the people you want to reach.</p>
         <a href="/contact" class="button" data-link>Tell me what you’re building <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+  <section class="tao-page-section tbg-team-section" id="our-team" aria-labelledby="tbg-team-heading">
+    <div class="container">
+      <div class="tbg-team-header">
+        <div><span class="kicker">THE PEOPLE BEHIND TBG SOLUTION</span><h2 id="tbg-team-heading">Meet our <em>team.</em></h2></div>
+        <p>Three people working together to build thoughtful digital experiences for businesses.</p>
+      </div>
+      <div class="tbg-team-grid">
+        <article class="tbg-team-card">
+          <img src="/assets/team-olawale.webp" width="240" height="300" loading="lazy" decoding="async" alt="Olawale Taofeek">
+          <div class="tbg-team-card-copy"><span class="tbg-team-number">01 / LEADERSHIP</span><h3>Olawale Taofeek</h3><p>Founder / CEO</p></div>
+        </article>
+        <article class="tbg-team-card">
+          <img src="/assets/team-joseph.webp" width="240" height="300" loading="lazy" decoding="async" alt="Joseph Bright">
+          <div class="tbg-team-card-copy"><span class="tbg-team-number">02 / THE TEAM</span><h3>Joseph Bright</h3><p>Member</p></div>
+        </article>
+        <article class="tbg-team-card">
+          <img src="/assets/team-mikail.webp" width="192" height="240" loading="lazy" decoding="async" alt="Mikail Afeez">
+          <div class="tbg-team-card-copy"><span class="tbg-team-number">03 / THE TEAM</span><h3>Mikail Afeez</h3><p>Member</p></div>
+        </article>
       </div>
     </div>
   </section>
