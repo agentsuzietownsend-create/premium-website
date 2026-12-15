@@ -70,17 +70,25 @@
   border-radius: 0;
   box-shadow: none;
 }
-.header .brand.tao-brand { width: 156px; height: 61px; }
+.header .brand.tao-brand {
+  width: 122px;
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 .header .brand.tao-brand .tao-brand-image {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
   object-position: center;
+  filter: none;
 }
 html[data-theme="dark"] .header .brand.tao-brand .tao-brand-image {
-  filter: brightness(0) invert(1);
+  content: url("/assets/tbg-solution-dark.svg");
+  filter: none;
 }
 @media(max-width:680px) {
-  .header .brand.tao-brand { width: 136px; height: 56px; }
+  .header .brand.tao-brand { width: 105px; height: 70px; }
 }
