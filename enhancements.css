@@ -60,3 +60,27 @@
 .footer .brand.tao-brand { width: 188px; height: 82px; background: #fff; border-radius: 5px; }
 .brand.tao-brand .tao-brand-image { object-fit: contain; object-position: center; }
 @media (max-width: 680px) { .header .brand.tao-brand { width: 136px; height: 56px; } }
+
+/* TBG header logo: artwork with genuine transparency, no white plaque. */
+.header .brand.tao-brand,
+.header .brand.tao-brand:hover,
+.header .brand.tao-brand:focus-visible {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.header .brand.tao-brand { width: 156px; height: 61px; }
+.header .brand.tao-brand .tao-brand-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+html[data-theme="dark"] .header .brand.tao-brand .tao-brand-image {
+  filter: brightness(0) invert(1);
+}
+@media(max-width:680px) {
+  .header .brand.tao-brand { width: 136px; height: 56px; }
+}
