@@ -22,6 +22,11 @@
       text: 'Ecommerce work focuses on storefront design, product presentation and a clear shopping journey. Shopify and Etsy are among the platforms described on this site. Payment, shipping and product requirements are discussed before the scope is agreed.',
       question: 'Do you already have products and a store, or are you starting from scratch?'
     },
+    'ai-videos': {
+      name: 'AI Video Creation',
+      text: 'AI-assisted video creation includes ecommerce product showcases, promotional adverts for businesses and services, brand storytelling and short-form video concepts for social media. Share your product images, brand direction and the platform where the video will appear to discuss a suitable scope.',
+      question: 'Do you need a product showcase, a business advert or a short social media video?'
+    },
     automation: {
       name: 'Automation & funnels',
       text: 'Automation and funnel work helps organise lead capture, enquiries, follow-up and repetitive steps in a customer journey. The first step is to identify one bottleneck and map what should happen next.',
@@ -48,6 +53,7 @@
     { label: 'Website or redesign', question: 'I need a website or redesign' },
     { label: 'Graphics & Canva', question: 'I need graphic design and Canva templates' },
     { label: 'An online store', question: 'I want an ecommerce store' },
+    { label: 'AI product & promo videos', question: 'I need AI videos to showcase my products or business' },
     { label: 'Automation & funnels', question: 'I need automation and lead follow-up' },
     { label: 'Digital marketing', question: 'I need digital marketing' },
     { label: 'Author / personal brand', question: 'I need an author website and personal brand' }

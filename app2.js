@@ -13,7 +13,7 @@ function home(){return `<section class="hero tao-hero" aria-labelledby="home-her
         <a class="button tao-hero-primary" href="/contact" data-link>Discuss your project <span aria-hidden="true">→</span></a>
         <a class="button tao-hero-secondary" href="/portfolio" data-link>Explore my work <span aria-hidden="true">→</span></a>
       </div>
-      <p class="tao-hero-signature">TAO Business Growth <span aria-hidden="true">/</span> By Olawale Taofeek</p>
+      <p class="tao-hero-signature">TBG Solution <span aria-hidden="true">/</span> By Olawale Taofeek</p>
     </div>
     <a class="tao-hero-scroll" href="#your-next-step"><span aria-hidden="true">↓</span> A clearer path forward</a>
   </div>

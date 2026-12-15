@@ -111,6 +111,14 @@ const TAO_SERVICE_SECTIONS = [
     fit: 'For product businesses launching a shop or improving an existing shopping experience.', cta: 'Discuss your store'
   },
   {
+    id: 'ai-videos', category: 'marketing', label: 'AI Video Creation', eyebrow: 'BRING YOUR PRODUCTS & BRAND TO LIFE',
+    title: 'Make your products and business impossible to overlook.',
+    description: 'I create AI-assisted videos that give products, services and business ideas a more engaging visual presentation. From ecommerce product showcases to brand promotions and short-form social videos, the goal is to tell a clear story and help your audience understand what makes your offer worth exploring.',
+    items: ['Ecommerce product showcase videos for online stores and product launches', 'Short promotional videos and ad creatives for businesses and services', 'AI-assisted visual storytelling, motion concepts and social media video content', 'Platform-ready video formats for product pages, Instagram, TikTok and paid campaigns'],
+    tags: ['AI-Assisted Video', 'Product Showcase', 'Ecommerce Ads', 'Business Promotions', 'Social Content'],
+    fit: 'For ecommerce brands, product sellers and businesses looking to show what they offer in a more compelling way.', cta: 'Discuss an AI video'
+  },
+  {
     id: 'automation', category: 'automation', label: 'Automation & Funnels', eyebrow: 'MAKE THE NEXT STEP CONNECT',
     title: 'A clearer path from interest to follow-up.',
     description: 'Organise what happens after someone shows interest. I help map the customer journey and connect practical steps such as enquiry capture, confirmation and follow-up, with human review where it matters.',
@@ -152,11 +160,29 @@ function taoAutomationVisual() {
   </figure>`;
 }
 
+
+function taoAiVideoVisual() {
+  return `<div class="tbg-ai-video-showcase" role="img" aria-label="Illustrative AI video storyboard showing a product showcase, a brand promotion, and a social media ad concept">
+    <div class="tbg-ai-video-header"><span>AI VIDEO STUDIO</span><span class="tbg-ai-video-status"><i></i> CREATIVE CONCEPT</span></div>
+    <div class="tbg-ai-video-stage">
+      <div class="tbg-ai-video-orb" aria-hidden="true"><span class="tbg-ai-video-glass"></span><span class="tbg-ai-video-cap"></span></div>
+      <span class="tbg-ai-video-stage-label">PRODUCT SPOTLIGHT</span>
+      <div class="tbg-ai-video-play" aria-hidden="true">▶</div>
+    </div>
+    <div class="tbg-ai-video-frames">
+      <div><span>01</span><strong>Product showcase</strong><small>Attention-grabbing visuals</small></div>
+      <div><span>02</span><strong>Brand story</strong><small>Clear promotional message</small></div>
+      <div><span>03</span><strong>Social video</strong><small>Ready for short-form formats</small></div>
+    </div>
+    <div class="tbg-ai-video-footnote">Illustrative concept — not a client project or playable demo.</div>
+  </div>`;
+}
+
 function servicesPageNew() {
   return `${innerBanner({
     eyebrow: 'SERVICES',
     title: 'Practical digital services. Built around your goals.',
-    description: 'Six ways to make your business easier to discover, understand and choose.',
+    description: 'Creative and digital services to make your business easier to discover, understand and choose.',
     image: '/assets/service-webdesign.webp'
   })}
   <nav class="tao-service-jump" aria-label="Explore services"><div class="container">${TAO_SERVICE_SECTIONS.map(s => `<a href="#${s.id}">${s.label}</a>`).join('')}</div></nav>
@@ -173,7 +199,7 @@ function servicesPageNew() {
           <p class="tao-service-fit">${s.fit}</p>
           <div class="tao-service-actions"><a class="button" href="/contact" data-link>${s.cta} <span aria-hidden="true">→</span></a><a class="text-link" href="/portfolio/${s.category}" data-link>Explore work <span aria-hidden="true">→</span></a></div>
         </div>
-        <div class="tao-service-media">${s.image ? `<img src="${s.image}" alt="${s.alt}" width="1200" height="900" loading="lazy" decoding="async"><span class="tao-service-media-label">${s.label}</span>` : taoAutomationVisual()}</div>
+        <div class="tao-service-media">${s.image ? `<img src="${s.image}" alt="${s.alt}" width="1200" height="900" loading="lazy" decoding="async"><span class="tao-service-media-label">${s.label}</span>` : (s.id === 'ai-videos' ? taoAiVideoVisual() : taoAutomationVisual())}</div>
       </div>
     </section>`).join('')}
   </div>
