@@ -511,3 +511,13 @@ html.pf-gallery-open{overflow:hidden}
  .pf-browser-screen img,.pf-graphic-thumb img{transition:none}
  .pf-website-thumb:hover .pf-browser-screen img,.pf-graphic-trigger:hover img{transform:none}
 }
+
+/* Upcoming AI video portfolio: show an honest empty state rather than sample projects. */
+.pf-coming-soon{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:345px;padding:54px 28px;border-radius:14px;border:1px solid rgba(32,84,191,.23);background:radial-gradient(circle at 50% 5%,rgba(32,84,191,.12),transparent 53%),var(--surface);text-align:center;overflow:hidden}
+.pf-coming-icon{width:64px;height:64px;display:grid;place-items:center;border:1px solid rgba(32,84,191,.3);border-radius:50%;background:rgba(32,84,191,.07);color:#2054bf;font-size:23px;padding-left:3px;margin-bottom:9px}
+.pf-coming-soon .kicker{font-size:10px;letter-spacing:.13em}
+.pf-coming-soon h3{margin:0;font-family:'Playfair Display',Georgia,serif;font-size:clamp(31px,4vw,46px);line-height:1.1;color:var(--text)}
+.pf-coming-soon h3 em{color:var(--gold)}
+.pf-coming-soon p{max-width:565px;margin:5px 0 16px;color:var(--muted);font-size:14px;line-height:1.85}
+.pf-coming-soon .button{font-size:12px}
+@media(max-width:600px){.pf-coming-soon{padding:40px 20px;min-height:310px}.pf-coming-soon p{font-size:13px}}
