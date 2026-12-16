@@ -71,6 +71,11 @@
       { label: 'Starting a store', question: 'I am starting an online store from scratch', pattern: /\b(starting|new|scratch)\b/, text: 'For a new store, gather product names, descriptions, photos and prices. Think through how customers should browse, pay and receive their orders. Share those requirements with Olawale so the platform and store scope can be discussed.' },
       { label: 'Improving a store', question: 'I already have an ecommerce store', pattern: /\b(existing|already|improving)\b/, text: 'For an existing store, include the platform and store link in your enquiry. Point out the friction you want to fix, such as product discovery, unclear product information or the checkout journey. That helps focus the redesign on the right parts of the experience.' }
     ],
+    'ai-videos': [
+      { label: 'A product showcase', question: 'I need a product showcase video', pattern: /\b(product|products|showcase)\b/, text: 'For a product showcase video, gather clear product images, key features and your brand assets. Share the platform where the video will appear and the message you want viewers to take away so Olawale can discuss a suitable scope.' },
+      { label: 'A business advert', question: 'I need a business advert video', pattern: /\b(business|advert|adverts|promo|promotional|promotion)\b/, text: 'For a business advert video, share your offer, audience, brand assets and the action you want viewers to take. Mention where the video will appear and any launch date so the format and scope can be discussed.' },
+      { label: 'A social media video', question: 'I need a short social media video', pattern: /\b(social|reel|reels|instagram|tiktok|short form)\b/, text: 'For a short social media video, identify the platform, audience and main message. Bring your brand assets and any product or service details, and discuss the format and scope with Olawale.' }
+    ],
     automation: [
       { label: 'Capturing enquiries', question: 'My leads need better capture', pattern: /\b(capture|capturing|enquiries|inquiries)\b/, text: 'Start by mapping where enquiries arrive and where the information should go. A possible workflow is enquiry form → organised lead record → an appropriate next action. The exact tools, fields and handoff depend on your business and should be agreed in the scope.' },
       { label: 'Following up leads', question: 'My leads need a better follow-up workflow', pattern: /\b(follow up|following up)\b/, text: 'For follow-up, define what triggers a message, when it should happen and which steps still need a person. Then map the content and handoff. The automation concept in the portfolio shows a before-and-after workflow you can explore.' }
@@ -99,6 +104,7 @@
   }
 
   function serviceFrom(question) {
+    if (/\b(videos?|reels?)\b/.test(question)) return 'ai-videos';
     if (/\b(author|authors|book|books|writer|writers|personal brand|creator)\b/.test(question)) return 'authors';
     if (/\b(ecommerce|e commerce|shopify|etsy|online store|online shop|sell products|selling products|storefront|product page|aesop|smilewears|hingees)\b/.test(question)) return 'ecommerce';
     if (/\b(automation|automate|automated|funnel|funnels|crm|follow up|workflow|workflows|lead capture|onboarding)\b/.test(question)) return 'automation';
@@ -127,7 +133,7 @@
 
     if (!q) return reply('What would you like help with?', [], initialChoices);
     if (/^(hi|hello|hey|good morning|good afternoon|good evening|hello there|hey there)$/.test(q)) {
-      return reply('Hello! I can help you explore TAO’s services, find example work or prepare a project enquiry. Where would you like to start?', [], initialChoices);
+      return reply('Hello! I can help you explore TBG Solution’s services, find example work or prepare a project enquiry. Where would you like to start?', [], initialChoices);
     }
     if (/\b(thank you|thanks|thank u|cheers)\b/.test(q) && q.length < 50) {
       return reply('You’re welcome. When you’re ready, share a little about your project with Olawale.', contactLinks(), initialChoices.slice(0, 2));
@@ -136,7 +142,7 @@
       return reply('This guide keeps the current conversation only in this page’s memory. It does not send your questions to Olawale or an AI service, and the conversation resets when you reload the page. Use the contact links when you want to send an actual enquiry.', contactLinks());
     }
     if (/\b(are you a real person|are you human|are you ai|chatgpt|chat bot|chatbot|robot|who am i talking to|who are you)\b/.test(q)) {
-      return reply('I’m TAO’s automated website guide, using the information provided on this site. I can explain services and help you find the right page. Olawale can answer questions that need a personal response.', contactLinks());
+      return reply('I’m TBG Solution’s automated website guide, using the information provided on this site. I can explain services and help you find the right page. Olawale can answer questions that need a personal response.', contactLinks());
     }
     if (/\b(human|real person|speak to|talk to|contact|whatsapp|email|phone|call you|call him|number)\b/.test(q) && !/\b(follow up|automation|funnel)\b/.test(q)) {
       return reply('You can reach Olawale directly on WhatsApp at +234 810 923 8464 or email wearecrativebuildertao@gmail.com. Share your business, what you need and your preferred timing. The contact form prepares an email in your own email app.', [
@@ -148,23 +154,24 @@
     if (/\b(help me choose|which service|what service|not sure|dont know what|walk me|walkthrough|guide me|where should i start|where do i start)\b/.test(q)) {
       return reply('Let’s start with what you want to improve. Choose the closest goal below, and I’ll point you to a relevant service and example.', [], serviceChoices);
     }
-    if (/\b(what do you do|what do you offer|your services|all services|list services)\b/.test(q)) {
-      return reply('TAO offers six connected services: website design, graphic and Canva design, ecommerce, automation and funnels, digital marketing, and author or personal brand presence. Which would you like to explore?', [{ label: 'View all six services', href: '/services' }], serviceChoices);
+    if (/\b(what do you do|what do you offer|what services do you (offer|provide|have)|what services can you (offer|provide)|your services|all services|list( your)? services)\b/.test(q)) {
+      return reply('TBG Solution offers seven connected services: website design, graphic and Canva design, ecommerce, AI video creation, automation and funnels, digital marketing, and author or personal brand presence. Which would you like to explore?', [{ label: 'View all seven services', href: '/services' }], serviceChoices);
     }
     if (/\b(aesop|smilewears|hingees)\b/.test(q)) {
-      return reply('Aesop, Smilewears and Hingees are included as live ecommerce references for browsing storefront design and product presentation. They are external stores, with their own shopping and checkout terms, and are not presented as TAO client projects. Aesop and Smilewears also appear in Selected Work on the homepage. Explore the Ecommerce category or discuss the direction you want for your store with Olawale.', [{ label: 'Explore ecommerce references', href: '/portfolio/ecommerce' }, { label: 'Discuss your store', href: '/contact' }]);
+      return reply('Aesop, Smilewears and Hingees are included as live ecommerce references for browsing storefront design and product presentation. They are external stores, with their own shopping and checkout terms, and are not presented as TBG Solution client projects or affiliated businesses. Aesop and Smilewears also appear in Selected Work on the homepage. Explore the Ecommerce category or discuss the direction you want for your store with Olawale.', [{ label: 'Explore ecommerce references', href: '/portfolio/ecommerce' }, { label: 'Discuss your store', href: '/contact' }]);
     }
     if (/\b(buy|purchase|checkout|place an order|cart)\b/.test(q) && (String(context.route || '').startsWith('/work/') || String(context.route || '').startsWith('/portfolio/ecommerce') || /\b(demo|example|sample|portfolio)\b/.test(q))) {
-      return reply('The local Serein Skin and Clay & Form previews are interactive demonstrations; their sample carts do not process real orders or payments. Aesop, Smilewears and Hingees links open external stores, where each business’s own shopping and checkout terms apply. To discuss a store for your business, contact Olawale.', [{ label: 'Explore ecommerce examples', href: '/portfolio/ecommerce' }, { label: 'Discuss an online store', href: '/contact' }]);
+      return reply('The Ecommerce portfolio links to Aesop, Smilewears and Hingees as external storefront references, with no claim of TBG Solution client work or affiliation. Shopping, checkout and payment are handled by each business on its own website under its own terms. The portfolio itself does not take orders or payments. To discuss a store for your business, contact Olawale.', [{ label: 'Explore ecommerce references', href: '/portfolio/ecommerce' }, { label: 'Discuss an online store', href: '/contact' }]);
     }
     if (/\b(portfolio|example|examples|demo|demos|sample|samples|previous work|past work|case stud|real clients|client projects|completed projects|before and after|before after)\b/.test(q)) {
       const specific = service ? serviceLinks(service).slice(1) : [{ label: 'Open the portfolio', href: '/portfolio' }];
       const automationNote = service === 'automation' ? ' The automation example compares a manual process with a proposed organised workflow; it is illustrative, not a measured client result.' : '';
-      const ecommerceNote = service === 'ecommerce' ? ' The Ecommerce category includes Aesop, Smilewears and Hingees as external references alongside two original storefront demos.' : '';
-      return reply('The portfolio includes live website projects, selected website and ecommerce references, an uploaded graphic design gallery you can click to enlarge, and clearly labelled ecommerce, automation and brand concepts. The concept previews illustrate possible directions, not measured client results. Explore a category to see the work and examples available.' + ecommerceNote + automationNote, specific, [
+      const ecommerceNote = service === 'ecommerce' ? ' The Ecommerce category links to Aesop, Smilewears and Hingees as external storefront references, with no claim of TBG Solution client work or affiliation.' : '';
+      return reply('The portfolio includes live website projects, selected website and ecommerce references, an uploaded graphic design gallery you can click to enlarge, two AI video examples, and clearly labelled automation and brand concepts. The concept previews illustrate possible directions, not measured client results. Explore a category to see the work and examples available.' + ecommerceNote + automationNote, specific, [
         { label: 'Website examples', question: 'Show me website examples' },
         { label: 'Store examples', question: 'Show me ecommerce examples' },
-        { label: 'Design examples', question: 'Show me graphic design examples' }
+        { label: 'Design examples', question: 'Show me graphic design examples' },
+        { label: 'AI video examples', question: 'Show me AI video examples' }
       ]);
     }
 
@@ -213,8 +220,8 @@
     if (/\b(how do we start|how to start|how do i start|start a project|start working|process|steps|how does it work|hire|book a call|consultation|work with you)\b/.test(q)) {
       return reply('Start with a short project enquiry.\n\n1. Share your business, goal and current situation.\n2. Discuss the deliverables, content, budget and timing with Olawale.\n3. Agree the scope and review stages before work starts.\n\nThe contact form opens your email app with the brief, or you can begin on WhatsApp.', contactLinks(), [{ label: 'What should I prepare?', question: 'What should I prepare for a project?' }]);
     }
-    if (/\b(who is|what is tao|about olawale|about tao|your experience|your background|your name)\b/.test(q)) {
-      return reply('TAO Business Growth is led by Olawale Taofeek. His work connects website design, visual communication, digital marketing and practical systems to help businesses create a clearer online presence. The About page explains his approach.', [{ label: 'Meet Olawale', href: '/about' }], initialChoices);
+    if (/\b(who is|what is tbg|what is tao|about olawale|about tbg|about tao|your experience|your background|your name)\b/.test(q)) {
+      return reply('TBG Solution is led by Olawale Taofeek. His work connects website design, visual communication, digital marketing and practical systems to help businesses create a clearer online presence. The About page explains his approach.', [{ label: 'Meet Olawale', href: '/about' }], initialChoices);
     }
     if (/\b(where are you|where is|location|based|country|countries|international|abroad|remote|time zone|timezone|available|availability|hours|weekend)\b/.test(q)) {
       return reply('Use WhatsApp or email to discuss your project and confirm availability, time zone and any local requirements with Olawale. This guide does not have a live calendar or a confirmed response-time promise.', contactLinks());
@@ -224,7 +231,7 @@
       const followups = (guidedSteps[foundService] || []).map(step => ({ label: step.label, question: step.question }));
       return reply(info.text + '\n\n' + info.question, serviceLinks(foundService), followups.concat([{ label: 'Pricing & timeline', question: 'How much will it cost and how long will it take?' }]));
     }
-    return reply('I can help with TAO’s services, live website and ecommerce references, the graphic design gallery, labelled concepts and the steps for starting a project. I don’t have a reliable answer to that question in the website information. Olawale can give you a tailored answer directly.', contactLinks(), initialChoices);
+    return reply('I can help with TBG Solution’s services, live website and ecommerce references, the graphic design gallery, AI video examples, labelled concepts and the steps for starting a project. I don’t have a reliable answer to that question in the website information. Olawale can give you a tailored answer directly.', contactLinks(), initialChoices);
   }
 
   let host = null;
@@ -253,7 +260,7 @@
 
   function appendMessage(role, content) {
     const article = node('div', 'tao-guide-message tao-guide-message--' + role);
-    article.setAttribute('aria-label', role === 'user' ? 'You' : 'TAO website guide');
+    article.setAttribute('aria-label', role === 'user' ? 'You' : 'TBG Solution website guide');
     const body = node('div', 'tao-guide-message-copy');
     String(content.text).split('\n\n').forEach(paragraph => body.appendChild(node('p', '', paragraph)));
     article.appendChild(body);
@@ -302,7 +309,7 @@
     messageCount = 0;
     transcript.replaceChildren();
     appendMessage('assistant', {
-      text: 'Welcome to TAO. What would help you take the next step today?',
+      text: 'Welcome to TBG Solution. What would help you take the next step today?',
       choices: initialChoices
     });
   }
@@ -312,7 +319,7 @@
     if (open) previousFocus = document.activeElement;
     panel.hidden = !open;
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Close TAO website guide' : 'Open TAO website guide');
+    toggle.setAttribute('aria-label', open ? 'Close TBG Solution website guide' : 'Open TBG Solution website guide');
     host.classList.toggle('tao-guide--open', open);
     if (open) {
       transcript.scrollTop = transcript.scrollHeight;
@@ -343,7 +350,7 @@
     mark.setAttribute('aria-hidden', 'true');
     head.appendChild(mark);
     const heading = node('div', 'tao-guide-heading');
-    const title = node('h2', '', 'TAO website guide');
+    const title = node('h2', '', 'TBG Solution website guide');
     title.id = 'tao-guide-title';
     heading.appendChild(title);
     heading.appendChild(node('p', '', 'Find your next step'));
@@ -398,14 +405,14 @@
     toggle = node('button', 'tao-guide-toggle');
     toggle.type = 'button';
     toggle.id = 'tao-guide-toggle';
-    toggle.setAttribute('aria-label', 'Open TAO website guide');
+    toggle.setAttribute('aria-label', 'Open TBG Solution website guide');
     toggle.setAttribute('aria-expanded', 'false');
     toggle.setAttribute('aria-controls', 'tao-guide-panel');
     const icon = node('span', 'tao-guide-toggle-icon');
     icon.setAttribute('aria-hidden', 'true');
     icon.textContent = '?';
     toggle.appendChild(icon);
-    toggle.appendChild(node('span', '', 'Ask TAO'));
+    toggle.appendChild(node('span', '', 'Ask TBG'));
     toggle.addEventListener('click', () => setOpen(panel.hidden));
     host.appendChild(toggle);
     document.body.appendChild(host);

@@ -111,7 +111,7 @@ const TAO_SERVICE_SECTIONS = [
     fit: 'For product businesses launching a shop or improving an existing shopping experience.', cta: 'Discuss your store'
   },
   {
-    id: 'ai-videos', category: 'marketing', label: 'AI Video Creation', eyebrow: 'BRING YOUR PRODUCTS & BRAND TO LIFE',
+    id: 'ai-videos', category: 'ai-videos', label: 'AI Video Creation', eyebrow: 'BRING YOUR PRODUCTS & BRAND TO LIFE',
     title: 'Make your products and business impossible to overlook.',
     description: 'I create AI-assisted videos that give products, services and business ideas a more engaging visual presentation. From ecommerce product showcases to brand promotions and short-form social videos, the goal is to tell a clear story and help your audience understand what makes your offer worth exploring.',
     items: ['Ecommerce product showcase videos for online stores and product launches', 'Short promotional videos and ad creatives for businesses and services', 'AI-assisted visual storytelling, motion concepts and social media video content', 'Platform-ready video formats for product pages, Instagram, TikTok and paid campaigns'],
