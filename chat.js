@@ -276,6 +276,11 @@
     article.setAttribute('aria-label', role === 'user' ? 'You' : 'TBG Solution website guide');
     const body = node('div', 'tao-guide-message-copy');
     String(content.text).split('\n\n').forEach(paragraph => body.appendChild(node('p', '', paragraph)));
+    if (role === 'assistant') {
+      const sender = node('div','tao-guide-sender');
+      const logo = node('img','tao-guide-sender-logo'); logo.src = '/assets/tao-logo.webp'; logo.alt = ''; sender.appendChild(logo);
+      sender.appendChild(node('strong','','TBG')); article.appendChild(sender);
+    }
     article.appendChild(body);
     if (content.links && content.links.length) {
       const links = node('div', 'tao-guide-links');
@@ -315,12 +320,13 @@
     if (input) { input.value = ''; input.disabled = true; }
     const typing = node('div', 'tao-guide-typing');
     typing.setAttribute('role','status');
-    typing.setAttribute('aria-label','King is preparing a response');
+    typing.setAttribute('aria-label','TBG is preparing a response');
     const dots = node('span','tao-guide-dots');
     dots.setAttribute('aria-hidden','true');
     for(let i=0;i<3;i++) dots.appendChild(node('i'));
+    const typingLogo = node('img','tao-guide-sender-logo'); typingLogo.src = '/assets/tao-logo.webp'; typingLogo.alt = ''; typing.appendChild(typingLogo);
     typing.appendChild(dots);
-    typing.appendChild(node('span','','King is typing…'));
+    typing.appendChild(node('span','','TBG is typing…'));
     transcript.appendChild(typing);
     transcript.scrollTop = transcript.scrollHeight;
     pendingReply = global.setTimeout(() => {
@@ -339,15 +345,8 @@
     conversationContext = {};
     messageCount = 0;
     transcript.replaceChildren();
-    const profile = node('div','tao-guide-profile');
-    const logo = node('img','tao-guide-profile-logo');
-    logo.src = '/assets/tao-logo.webp'; logo.alt = 'TBG Solution logo';
-    profile.appendChild(logo);
-    profile.appendChild(node('strong','','Welcome to King'));
-    profile.appendChild(node('span','','Your TBG business assistant'));
-    transcript.appendChild(profile);
     appendMessage('assistant', {
-      text: 'Hello! I’m King, your automated TBG business assistant. Tell me what you want to achieve, and I’ll help you explore the right service.',
+      text: 'Hello! I’m TBG, your automated business assistant. Tell me what you want to achieve, and I’ll help you explore the right service.',
       choices: initialChoices
     });
   }
@@ -389,10 +388,10 @@
     mark.setAttribute('aria-hidden', 'true');
     head.appendChild(mark);
     const heading = node('div', 'tao-guide-heading');
-    const title = node('h2', '', 'King • TBG Assistant');
+    const title = node('h2', '', 'TBG');
     title.id = 'tao-guide-title';
     heading.appendChild(title);
-    heading.appendChild(node('p', '', 'Automated assistance • Available 24/7'));
+    heading.appendChild(node('p', '', 'Available 24/7'));
     head.appendChild(heading);
     const reset = node('button', 'tao-guide-reset', 'Reset');
     reset.type = 'button';
