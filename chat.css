@@ -241,3 +241,15 @@ html[data-theme="dark"] .tao-guide {
 .tao-guide-input { border-radius: 12px; min-height: 46px; }
 .tao-guide-send { border-radius: 12px; min-height: 46px; }
 @media(max-width:680px){.tao-guide-panel{width:100%;border-radius:16px;}.tao-guide-choice,.tao-guide-link{min-height:44px;}}
+
+.tao-guide-avatar { width:100%;height:100%;object-fit:contain;padding:4px; }
+.tao-guide-profile { display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;padding:12px 8px 22px;color:var(--guide-ink); }
+.tao-guide-profile-logo { width:76px;height:76px;object-fit:contain;padding:9px;background:#10233e;border-radius:50%;border:1px solid #c9a96d; }
+.tao-guide-profile strong { font-size:20px;line-height:1.4; }
+.tao-guide-profile span { color:var(--guide-muted);font-size:12px; }
+.tao-guide-typing { display:flex;align-items:center;gap:9px;margin:0 0 14px;color:var(--guide-muted);font-size:11px; }
+.tao-guide-dots { display:inline-flex;gap:5px;padding:12px 15px;border:1px solid var(--guide-line);background:var(--guide-soft);border-radius:4px 15px 15px 15px; }
+.tao-guide-dots i { width:7px;height:7px;border-radius:50%;background:var(--guide-muted);animation:king-typing 1s infinite ease-in-out; }
+.tao-guide-dots i:nth-child(2){animation-delay:.15s}.tao-guide-dots i:nth-child(3){animation-delay:.3s}
+@keyframes king-typing {0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+@media(prefers-reduced-motion:reduce){.tao-guide-dots i{animation:none}}
