@@ -229,3 +229,15 @@ html[data-theme="dark"] .tao-guide {
   .tao-guide-privacy { display: none; }
 }
 @media print { .tao-guide { display: none; } }
+
+
+/* Business assistant visual refinement */
+.tao-guide-panel { width: min(420px, calc(100vw - 32px)); border-radius: 20px; }
+.tao-guide-head { background: linear-gradient(125deg,#0c213e,#173b70); }
+.tao-guide-heading h2 { font-size: 15px; }
+.tao-guide-heading p { font-size: 11px; }
+.tao-guide-message-copy { font-size: 13px; line-height: 1.65; padding: 12px 14px; border-radius: 4px 15px 15px 15px; }
+.tao-guide-choice,.tao-guide-link { min-height: 42px; border-radius: 10px; font-size: 12px !important; }
+.tao-guide-input { border-radius: 12px; min-height: 46px; }
+.tao-guide-send { border-radius: 12px; min-height: 46px; }
+@media(max-width:680px){.tao-guide-panel{width:100%;border-radius:16px;}.tao-guide-choice,.tao-guide-link{min-height:44px;}}
