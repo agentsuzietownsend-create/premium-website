@@ -47,6 +47,8 @@
   const initialChoices = [
     { label: 'Help me choose a service', question: 'Help me choose a service' },
     { label: 'Show me examples', question: 'Show me examples' },
+    { label: 'AI-powered discovery', question: 'What is AI-powered discovery?' },
+    { label: 'Request a quote', question: 'Request a quote' },
     { label: 'How do we start?', question: 'How do we start?' }
   ];
   const serviceChoices = [
@@ -130,6 +132,17 @@
     const service = foundService || (SERVICE_INFO[context.service] ? context.service : null);
     const nextContext = service ? { service: service } : {};
     const reply = (text, links, choices) => ({ text: text, links: links || [], choices: choices || [], context: nextContext });
+
+
+    if (/\b(ai powered discovery|ai search|geo|generative engine optimization|generative engine optimisation|perplexity|gemini|claude|chatgpt visibility)\b/.test(q)) {
+      return reply('AI-powered discovery is about making your business information clear, consistent and accessible to search and AI systems. TBG can discuss improvements to your website content, business listings, structured data and service information. No provider can guarantee inclusion in AI answers. What is your business type, and do you already have a website?', contactLinks(), [{label:'Discuss my visibility',question:'I want to discuss my AI discovery project'}]);
+    }
+    if (/\b(restaurant|cafe|bakery|hotel|shortlet|real estate|school|clinic)\b/.test(q) && !/\b(price|cost|budget|contact|portfolio|example)\b/.test(q)) {
+      return {text:'For your business, a mobile-friendly website with clear services, location information and a simple enquiry or booking journey is a useful starting point. The exact features depend on your customers and operations. Do you already have a website, or are you starting from scratch?',links:serviceLinks('website-design'),choices:guidedSteps['website-design'].map(x=>({label:x.label,question:x.question})),context:{service:'website-design'}};
+    }
+    if (/\b(project brief|request a quote|discuss my ai discovery project|discuss my project)\b/.test(q)) {
+      return reply('To prepare a useful project brief, include your business name, current website if any, desired outcome, approximate budget and preferred launch date. You can send these directly to our team using the links below. Please do not share passwords or payment details in this chat.',contactLinks());
+    }
 
     if (!q) return reply('What would you like help with?', [], initialChoices);
     if (/^(hi|hello|hey|good morning|good afternoon|good evening|hello there|hey there)$/.test(q)) {
@@ -309,7 +322,7 @@
     messageCount = 0;
     transcript.replaceChildren();
     appendMessage('assistant', {
-      text: 'Welcome to TBG Solution. What would help you take the next step today?',
+      text: 'Welcome to TBG Solution! I’m your automated business assistant. Tell me what you want to achieve, and I’ll help you explore the right service.',
       choices: initialChoices
     });
   }
@@ -350,10 +363,10 @@
     mark.setAttribute('aria-hidden', 'true');
     head.appendChild(mark);
     const heading = node('div', 'tao-guide-heading');
-    const title = node('h2', '', 'TBG Solution website guide');
+    const title = node('h2', '', 'TBG Business Assistant');
     title.id = 'tao-guide-title';
     heading.appendChild(title);
-    heading.appendChild(node('p', '', 'Find your next step'));
+    heading.appendChild(node('p', '', 'Automated assistance • Available 24/7'));
     head.appendChild(heading);
     const reset = node('button', 'tao-guide-reset', 'Reset');
     reset.type = 'button';
