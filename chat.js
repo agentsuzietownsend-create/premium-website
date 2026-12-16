@@ -307,22 +307,47 @@
     transcript.scrollTop = transcript.scrollHeight;
   }
 
+  let pendingReply = null;
   function sendQuestion(question) {
     const text = String(question || '').trim().slice(0, 500);
-    if (!text) return;
-    appendMessage('user', { text: text });
-    if (input) input.value = '';
-    const answer = answerVisitorQuestion(text, Object.assign({}, conversationContext, { route: global.location.pathname }));
-    conversationContext = answer.context || {};
-    appendMessage('assistant', answer);
+    if (!text || pendingReply !== null) return;
+    appendMessage('user', { text });
+    if (input) { input.value = ''; input.disabled = true; }
+    const typing = node('div', 'tao-guide-typing');
+    typing.setAttribute('role','status');
+    typing.setAttribute('aria-label','King is preparing a response');
+    const dots = node('span','tao-guide-dots');
+    dots.setAttribute('aria-hidden','true');
+    for(let i=0;i<3;i++) dots.appendChild(node('i'));
+    typing.appendChild(dots);
+    typing.appendChild(node('span','','King is typing…'));
+    transcript.appendChild(typing);
+    transcript.scrollTop = transcript.scrollHeight;
+    pendingReply = global.setTimeout(() => {
+      pendingReply = null;
+      typing.remove();
+      if (input) input.disabled = false;
+      const answer = answerVisitorQuestion(text, Object.assign({}, conversationContext, { route: global.location.pathname }));
+      conversationContext = answer.context || {};
+      appendMessage('assistant', answer);
+    }, 850 + Math.min(text.length * 8, 1000));
   }
 
   function resetConversation() {
+    if (pendingReply !== null) { global.clearTimeout(pendingReply); pendingReply = null; }
+    if (input) input.disabled = false;
     conversationContext = {};
     messageCount = 0;
     transcript.replaceChildren();
+    const profile = node('div','tao-guide-profile');
+    const logo = node('img','tao-guide-profile-logo');
+    logo.src = '/assets/tao-logo.webp'; logo.alt = 'TBG Solution logo';
+    profile.appendChild(logo);
+    profile.appendChild(node('strong','','Welcome to King'));
+    profile.appendChild(node('span','','Your TBG business assistant'));
+    transcript.appendChild(profile);
     appendMessage('assistant', {
-      text: 'Welcome to TBG Solution! I’m your automated business assistant. Tell me what you want to achieve, and I’ll help you explore the right service.',
+      text: 'Hello! I’m King, your automated TBG business assistant. Tell me what you want to achieve, and I’ll help you explore the right service.',
       choices: initialChoices
     });
   }
@@ -359,11 +384,12 @@
     panel.setAttribute('aria-modal', 'false');
 
     const head = node('header', 'tao-guide-head');
-    const mark = node('span', 'tao-guide-mark', 'T');
+    const mark = node('span', 'tao-guide-mark');
+    const avatar = node('img','tao-guide-avatar'); avatar.src = '/assets/tao-logo.webp'; avatar.alt = ''; mark.appendChild(avatar);
     mark.setAttribute('aria-hidden', 'true');
     head.appendChild(mark);
     const heading = node('div', 'tao-guide-heading');
-    const title = node('h2', '', 'TBG Business Assistant');
+    const title = node('h2', '', 'King • TBG Assistant');
     title.id = 'tao-guide-title';
     heading.appendChild(title);
     heading.appendChild(node('p', '', 'Automated assistance • Available 24/7'));
@@ -423,7 +449,7 @@
     toggle.setAttribute('aria-controls', 'tao-guide-panel');
     const icon = node('span', 'tao-guide-toggle-icon');
     icon.setAttribute('aria-hidden', 'true');
-    icon.textContent = '?';
+    icon.textContent = '✦';
     toggle.appendChild(icon);
     toggle.appendChild(node('span', '', 'Ask TBG'));
     toggle.addEventListener('click', () => setOpen(panel.hidden));
